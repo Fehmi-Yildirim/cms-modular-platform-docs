@@ -49,6 +49,8 @@ These technologies provide a foundation for a modular application with typed API
 
 Exact versions and dependency configurations should be established during Phase 1 — Development Foundation.
 
+The technologies listed above represent the intended technical direction. Their inclusion does not imply that all related functionality is already implemented in the current codebase.
+
 ## 3. Frontend Architecture Assessment
 
 ### 3.1 Architecture
@@ -92,6 +94,8 @@ Frontend route guards provide navigation and user experience controls. They must
 - Keep authorization enforcement on the backend.
 - Separate shared platform identity from module-specific profiles and functionality.
 
+These are architectural requirements. Complete authentication, organization context, and permission-aware functionality will be implemented in their designated development phases.
+
 ## 4. Backend Architecture Assessment
 
 ### 4.1 Architecture
@@ -115,6 +119,8 @@ Each module should have explicit responsibilities and controlled dependencies.
 
 The architecture should support independent development and testing of internal modules while maintaining a single deployable backend application initially.
 
+The current backend establishes the initial NestJS application structure and shared infrastructure. The complete Platform Core and business modules will be introduced in their designated development phases.
+
 ### 4.2 API Infrastructure
 
 The backend will establish standardized API infrastructure, including:
@@ -124,15 +130,38 @@ The backend will establish standardized API infrastructure, including:
 - DTO transformation and validation.
 - CORS configuration.
 - Swagger documentation.
-- Authentication guards.
-- Authorization guards.
-- Rate limiting.
 - Consistent error handling.
 - Structured logging.
 
-These capabilities will provide a consistent foundation for platform and module APIs.
+These capabilities provide the initial shared foundation for platform and module APIs.
 
-The initial infrastructure should be established during Phase 1. Complete authentication, authorization, and business-specific API functionality will be implemented in their respective development phases.
+Additional API infrastructure will be introduced when required by the corresponding functionality, including:
+
+- Authentication guards.
+- Authorization guards.
+- Rate limiting.
+
+The distinction between foundation and implementation is important:
+
+**Phase 1 — Development Foundation:**
+
+- Establish the NestJS application structure.
+- Configure the versioned API prefix.
+- Configure global request validation.
+- Configure CORS.
+- Establish Swagger documentation.
+- Establish consistent exception handling.
+- Establish application logging.
+- Prepare shared infrastructure and testing.
+
+**Phase 2 — Platform Core and subsequent phases:**
+
+- Implement complete authentication and authorization functionality.
+- Introduce authentication and authorization guards as required.
+- Enforce organization and resource-level access rules.
+- Introduce and configure rate limiting according to security and operational requirements.
+
+The presence of a dependency or architectural provision does not mean that the corresponding functionality is fully configured or operational.
 
 ## 5. Authentication and Authorization
 
@@ -202,6 +231,8 @@ These concepts must not be merged into generic platform entities without an expl
 
 The conceptual domain model will guide implementation planning. Actual database models and organization relationships must be introduced in accordance with the validated design during the relevant implementation phases.
 
+Phase 1 establishes the database infrastructure and Prisma workflow. It must not introduce speculative domain models before their requirements and relationships have been validated.
+
 ## 7. Platform Infrastructure
 
 The platform should establish reusable infrastructure for capabilities shared across its modules.
@@ -220,6 +251,8 @@ A shared storage abstraction should support:
 The abstraction should allow storage providers to be changed without requiring changes throughout the platform.
 
 File operations must handle failures consistently and avoid orphaned files where possible.
+
+The complete storage implementation should be introduced when the relevant platform capabilities require it.
 
 ### 7.2 Background Processing
 
@@ -248,6 +281,8 @@ These should support:
 - Operational diagnostics.
 
 Sensitive information must not be exposed through logs.
+
+The initial application logging and health-check infrastructure belongs to the development foundation. Additional monitoring and security event logging will be introduced as the corresponding platform functionality is implemented.
 
 ## 8. Static CMS Assessment
 
@@ -292,7 +327,9 @@ The Static CMS must support:
 
 Content ownership and publishing permissions must be enforced consistently.
 
-These capabilities will be implemented in the Static CMS development phase, using the shared platform infrastructure and authorization mechanisms.
+These capabilities will be implemented in Phase 3 — Static CMS, using the shared platform infrastructure and authorization mechanisms.
+
+They are requirements for the future CMS implementation, not part of the Phase 1 backend foundation.
 
 ## 9. Reusable Components and Infrastructure
 
@@ -302,20 +339,22 @@ The following capabilities should be developed as shared platform infrastructure
 |---|---|
 | NestJS modular architecture | Establish as backend foundation |
 | Prisma and PostgreSQL | Establish as database foundation |
-| API infrastructure | Establish as shared infrastructure |
+| API infrastructure | Establish core shared infrastructure |
 | DTO validation | Implement centrally |
-| JWT and Argon2 primitives | Evaluate and use for authentication |
-| Authentication context | Implement centrally |
-| Frontend API client | Implement as shared infrastructure |
+| JWT and Argon2 primitives | Introduce as part of authentication implementation |
+| Authentication context | Implement as part of authentication functionality |
+| Frontend API client | Establish as shared frontend infrastructure |
 | Shared UI components | Establish reusable component library |
 | TipTap content validation | Implement and maintain within Static CMS |
-| File and media storage | Establish shared storage abstraction |
-| Logging | Implement as shared infrastructure |
+| File and media storage | Introduce shared storage abstraction when required |
+| Logging | Establish as shared infrastructure |
 | Background processing | Introduce when required |
 
 Shared components must have clear ownership and documented responsibilities.
 
 Infrastructure preparation must be distinguished from implementing complete business functionality. Each capability should be implemented in the phase where its requirements and dependencies are sufficiently defined.
+
+The existence of a package, interface, module directory, or configuration entry alone does not establish that the associated functionality is complete.
 
 ## 10. Technical Risks
 
