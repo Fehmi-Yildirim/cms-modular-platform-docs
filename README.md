@@ -51,7 +51,10 @@ The platform will have its own codebase, frontend, backend, database, infrastruc
 3. Development of the Static CMS.
 4. Development of the Dynamic CMS.
 5. Development of the Module System.
-6. Development and expansion of the Website & Portal Builder and Application Builder.
+6. Completion and expansion of the Website & Portal Builder and Application Builder.
+7. Integration of MatchIT as a platform module after the independent platform has been completed, tested, and validated.
+
+MatchIT integration is a final project phase. It does not form a dependency for the development or independent operation of the CMS-Modular Platform.
 
 ## Repository Structure
 
