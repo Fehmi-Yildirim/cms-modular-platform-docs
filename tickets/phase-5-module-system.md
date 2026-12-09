@@ -539,4 +539,6 @@ At the end of Phase 5, the CMS-Modular Platform should provide a functional Modu
 
 Organizations should be able to activate and configure supported business modules, while the platform maintains control over module registration, permissions, dependencies, and lifecycle.
 
-The next development phase is **Phase 6 — Further Platform Development**.
+The next development phase is **Phase 6 — MatchIT Integration**.
+
+Phase 6 will begin only after the independent CMS-Modular Platform, including the required Website & Portal Builder and Application Builder capabilities, has been completed, tested, and validated. MatchIT will then be integrated as a platform module without becoming a dependency for the platform's independent operation.
