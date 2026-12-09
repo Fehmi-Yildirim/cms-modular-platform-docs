@@ -22,6 +22,7 @@ The following principles guide the development process:
 - Define clear deliverables and acceptance criteria for every phase.
 - Validate architectural decisions against practical implementation requirements.
 - Keep the platform independently buildable, deployable, and maintainable.
+- Complete and validate the independent platform before starting MatchIT integration.
 
 ## 3. Development Phases
 
@@ -293,6 +294,69 @@ Initially, the platform will support trusted first-party modules. Arbitrary thir
 - Phase 2 — Platform Core.
 - Phase 3 — Static CMS and Phase 4 — Dynamic CMS provide capabilities that modules may use, but not every module must depend on both.
 
+### Phase 6 — MatchIT Integration
+
+**Objective**
+
+Integrate MatchIT into the completed CMS-Modular Platform as a platform module, while preserving its existing business functionality and ensuring that the platform remains independently operational.
+
+This phase begins only after the independent platform has been developed, completed, tested, and validated.
+
+**Prerequisites**
+
+- The independent CMS-Modular Platform is operational.
+- Platform Core, Static CMS, Dynamic CMS, and Module System are implemented and validated.
+- The Website & Portal Builder and Application Builder capabilities required for the intended platform scope have been completed.
+- The platform can be built, deployed, and maintained independently.
+- The module architecture supports the required MatchIT functionality.
+- Authentication, authorization, tenant isolation, and module integration mechanisms have been tested.
+
+**Main activities**
+
+- Analyse the existing MatchIT application and its business functionality.
+- Identify the MatchIT functionality, data structures, and workflows that must be preserved.
+- Define the integration architecture for MatchIT as a platform module.
+- Map existing MatchIT functionality to the platform's module architecture.
+- Define the required API and service boundaries.
+- Plan the integration of MatchIT data and business logic.
+- Adapt MatchIT functionality to the platform's authentication and authorization mechanisms.
+- Integrate MatchIT with organization-level module activation and permissions.
+- Implement the required frontend and backend module components.
+- Validate data integrity and business workflow compatibility.
+- Test the integrated functionality and security boundaries.
+- Document the resulting integration architecture.
+
+The integration should reuse the existing MatchIT functionality wherever practical. It should not require rebuilding the application from scratch.
+
+MatchIT integration must not introduce a dependency that prevents the CMS-Modular Platform from operating independently.
+
+**Deliverables**
+
+- Documented MatchIT integration architecture.
+- MatchIT module implementation.
+- Integrated MatchIT backend functionality.
+- Integrated MatchIT frontend functionality.
+- Integrated authentication and authorization.
+- Validated data and business workflow integration.
+- Integration and regression test results.
+- Updated technical documentation.
+
+**Exit criteria**
+
+- MatchIT is available as an integrated platform module.
+- Required MatchIT business functionality is preserved.
+- MatchIT uses the platform's authentication and authorization mechanisms.
+- Organization-level access and module permissions work correctly.
+- Integrated functionality passes the required tests.
+- Existing platform functionality continues to work correctly.
+- The CMS-Modular Platform remains independently operational.
+- The integration architecture and implementation are documented.
+
+**Dependencies**
+
+- Phase 5 — Module System.
+- Completion and validation of the independent CMS-Modular Platform, including the required Website & Portal Builder and Application Builder capabilities.
+
 ## 4. Phase Dependency Overview
 
 The intended dependency structure is:
@@ -302,10 +366,12 @@ The intended dependency structure is:
 3. Phase 2 establishes the shared platform infrastructure.
 4. Phase 3 and Phase 4 build on Platform Core.
 5. Phase 5 establishes the module integration infrastructure.
+6. The Website & Portal Builder and Application Builder are completed as part of the independent platform development scope before the final integration phase.
+7. Phase 6 integrates MatchIT after the independent platform has been completed and validated.
 
 Some phases may overlap when their boundaries and dependencies are sufficiently clear.
 
-The phase sequence is therefore a recommended implementation order, not a requirement that every phase must be completely finished before the next one can begin.
+The phase sequence is therefore a recommended implementation order, not a requirement that every phase must be completely finished before the next one can begin. However, the prerequisites for Phase 6 must be met before MatchIT integration starts.
 
 ## 5. Cross-Phase Quality Requirements
 
@@ -355,6 +421,8 @@ The following risks should be monitored:
 | Dynamic CMS requirements become too complex | Validate use cases and persistence strategy before implementation |
 | Module system becomes unnecessarily generic | Start with trusted first-party modules and practical integration requirements |
 | Platform subsystems become difficult to maintain independently | Establish clear ownership, interfaces, and automated tests |
+| MatchIT integration introduces unnecessary dependencies into the platform | Integrate MatchIT only after the independent platform is complete and preserve clear module boundaries |
+| Existing MatchIT functionality is lost or changed unintentionally | Document required functionality and validate business workflows during integration |
 
 ## 7. Planning and Scope Management
 
@@ -381,6 +449,8 @@ Major implementation work should begin only after the platform's core architectu
 
 The first implementation milestone is not a complete platform. It is a validated technical foundation from which the platform can be developed incrementally.
 
+MatchIT integration is deliberately reserved for the final phase. It must not delay or become a dependency for building the independent platform.
+
 ## 9. Current Project Status
 
 | Phase | Status |
@@ -391,5 +461,6 @@ The first implementation milestone is not a complete platform. It is a validated
 | Phase 3 — Static CMS | Planned |
 | Phase 4 — Dynamic CMS | Planned |
 | Phase 5 — Module System | Planned |
+| Phase 6 — MatchIT Integration | Planned |
 
 The roadmap will be updated as technical findings, implementation progress, and architectural decisions become available.
