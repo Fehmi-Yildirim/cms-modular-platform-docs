@@ -10,9 +10,9 @@ The backend must provide a secure, modular, and extensible foundation for all pl
 
 ## 2. Technology Direction
 
-The existing MatchIT backend provides a technical reference for the initial platform architecture.
+The backend technology stack is selected according to the requirements of CMS-Modular Platform.
 
-Current technologies identified in MatchIT include:
+The initial technology direction includes:
 
 - Node.js
 - NestJS
@@ -24,7 +24,7 @@ Current technologies identified in MatchIT include:
 - Swagger / OpenAPI
 - Jest
 
-These technologies are candidates for reuse. Their suitability and versions must be verified during the technical audit before final adoption.
+These technologies provide the foundation for a maintainable and extensible backend. Their versions and configuration must be validated against the platform's technical requirements.
 
 ## 3. Architectural Approach
 
@@ -88,7 +88,7 @@ src/
 └── config/
 ```
 
-This structure is a target proposal. It must be validated against the existing MatchIT backend before implementation.
+This structure is a target proposal. It must be validated against the platform's requirements before implementation.
 
 ## 5. Platform Core
 
@@ -170,7 +170,7 @@ Responsibilities:
 
 Content operations must respect organization ownership and authorization policies.
 
-The existing MatchIT content implementation must be audited before deciding which services and models can be reused.
+The content model and implementation must be designed according to the platform's own content management and rendering requirements.
 
 ## 7. Dynamic CMS Module
 
@@ -222,7 +222,6 @@ Examples:
 - Asset Management.
 - Booking and Scheduling.
 - E-commerce.
-- MatchIT.
 
 Each business module must maintain ownership of its domain logic and data.
 
@@ -275,7 +274,7 @@ Controllers must not contain substantial business logic.
 
 ## 12. Data Access Architecture
 
-Prisma is the current candidate ORM based on the MatchIT implementation.
+Prisma is the selected ORM for the initial platform backend architecture.
 
 Database access must follow clear ownership boundaries.
 
@@ -288,7 +287,7 @@ Requirements:
 - Database migrations must be version-controlled.
 - Cross-module access must use defined services rather than bypassing ownership boundaries.
 
-The final repository and data access strategy must be confirmed during technical design.
+The repository and data access strategy must be validated during technical implementation.
 
 ## 13. Multi-Tenancy and Data Isolation
 
@@ -314,15 +313,19 @@ NestJS guards should be used to protect backend endpoints.
 The authorization architecture should distinguish between:
 
 ### Authentication Guards
+
 Verify the identity of the requesting user.
 
 ### Organization Context Validation
+
 Verify that the user has access to the requested organization.
 
 ### Permission Guards
+
 Verify that the user has the required permissions.
 
 ### Resource-Level Authorization
+
 Verify that the user can access or modify a specific resource.
 
 Decorators may be used to declare required permissions consistently.
@@ -399,18 +402,23 @@ Security-sensitive functionality must be implemented and enforced on the backend
 Testing must cover individual modules and their interactions.
 
 ### Unit Tests
+
 Test services, business rules, validators, and utilities.
 
 ### Integration Tests
+
 Test database access, service interactions, and module boundaries.
 
 ### API Tests
+
 Test HTTP endpoints, request validation, and response behavior.
 
 ### Security Tests
+
 Test authentication, authorization, and tenant isolation.
 
 ### End-to-End Tests
+
 Test complete workflows across multiple backend modules.
 
 Critical security and business rules must have automated test coverage.

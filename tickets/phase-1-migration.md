@@ -1,14 +1,14 @@
-# Phase 1 — Controlled Migration
+# Phase 1 — Platform Foundation
 
 ## 1. Objective
 
-The objective of Phase 1 is to prepare the existing MatchIT applications for the CMS-Modular Platform architecture.
+The objective of Phase 1 is to establish the technical foundations required for independent development of the CMS-Modular Platform.
 
-This phase focuses on establishing reusable foundations, defining clear boundaries, and preparing the frontend and backend for independent platform development.
+This phase focuses on preparing the repository structure, frontend and backend foundations, shared infrastructure, development tooling, and baseline testing processes.
 
-Migration must be incremental and controlled. The existing MatchIT applications must remain operational while the new platform foundations are being established.
+The platform must be established as an independent product with its own codebase, architecture, and development lifecycle.
 
-[The findings from Phase 0 — Technical Audit must guide all migration decisions](https://github.com/Fehmi-Yildirim/cms-modular-platform-docs/blob/main/tickets/phase-0-audit.md).
+The findings from [Phase 0 — Technical Assessment](https://github.com/Fehmi-Yildirim/cms-modular-platform-docs/blob/main/tickets/phase-0-audit.md) must guide all implementation decisions.
 
 ## 2. Scope
 
@@ -18,32 +18,32 @@ This phase covers:
 - Frontend foundation preparation.
 - Backend foundation preparation.
 - Shared infrastructure identification.
-- Separation of platform and MatchIT responsibilities.
+- Definition of platform module boundaries.
 - Development tooling and conventions.
 - Baseline testing and build processes.
-- Migration documentation.
+- Technical documentation.
 
 This phase does not include implementing the complete Platform Core, Static CMS, Dynamic CMS, or Module System.
 
-## 3. Migration Principles
+## 3. Development Principles
 
 The following principles must be followed:
 
-- Preserve the original MatchIT repositories.
-- Avoid unnecessary rewrites.
-- Reuse existing code only after technical evaluation.
-- Prefer small, reviewable migration steps.
-- Keep platform infrastructure independent of MatchIT business logic.
-- Avoid introducing premature abstractions.
+- Keep the platform fully independent.
+- Establish clear boundaries between platform components.
+- Avoid unnecessary rewrites and premature abstractions.
+- Prefer small, reviewable implementation steps.
+- Keep infrastructure independent of individual business modules.
 - Maintain working build and test processes.
 - Document changes and architectural decisions.
-- Do not introduce breaking changes without a clear migration strategy.
+- Avoid introducing unnecessary dependencies.
+- Prioritize maintainability, security, and scalability.
 
 ## 4. Repository Preparation
 
 ### 4.1 Repository Structure
 
-- [ ] Confirm the target platform repositories.
+- [ ] Confirm the platform repositories.
 - [ ] Establish the frontend project structure.
 - [ ] Establish the backend project structure.
 - [ ] Establish the documentation structure.
@@ -52,14 +52,14 @@ The following principles must be followed:
 - [ ] Establish project-level configuration files.
 - [ ] Document local development setup.
 
-### 4.2 Existing MatchIT Repositories
+### 4.2 Project Organization
 
-- [ ] Confirm the original MatchIT repositories remain intact.
-- [ ] Identify the source files required for migration.
-- [ ] Record the original file locations.
-- [ ] Identify dependencies between reusable components.
-- [ ] Identify code that must remain MatchIT-specific.
-- [ ] Define a migration sequence based on audit findings.
+- [ ] Define clear ownership of frontend and backend responsibilities.
+- [ ] Establish consistent directory structures.
+- [ ] Identify shared configuration requirements.
+- [ ] Define dependency management conventions.
+- [ ] Establish environment-specific configuration.
+- [ ] Ensure the repositories can be developed and maintained independently.
 
 ## 5. Frontend Foundation
 
@@ -76,7 +76,7 @@ The following principles must be followed:
 
 ### 5.2 Shared Frontend Infrastructure
 
-Evaluate and prepare reusable infrastructure for:
+Prepare reusable infrastructure for:
 
 - [ ] API communication.
 - [ ] Authentication state.
@@ -89,28 +89,27 @@ Evaluate and prepare reusable infrastructure for:
 - [ ] Internationalization.
 - [ ] Logging and error reporting.
 
-These foundations should support future platform features without depending on MatchIT-specific business logic.
+These foundations should support future platform features without depending on individual business module implementations.
 
-### 5.3 Component Migration
+### 5.3 Component Structure
 
-- [ ] Identify reusable components from MatchIT.
-- [ ] Classify components according to the Phase 0 audit.
-- [ ] Migrate approved shared components.
-- [ ] Refactor components with unnecessary business dependencies.
-- [ ] Keep MatchIT-specific components separate.
-- [ ] Add or adapt tests for migrated components.
-- [ ] Document component ownership and responsibilities.
+- [ ] Establish conventions for shared components.
+- [ ] Separate platform-level components from feature-specific components.
+- [ ] Define component ownership and responsibilities.
+- [ ] Identify opportunities for reusable UI components.
+- [ ] Establish component testing conventions.
+- [ ] Document shared component usage.
 
 ### 5.4 Rich-Text Editor Preparation
 
-- [ ] Review the existing TipTap implementations.
+- [ ] Review the planned TipTap implementation.
 - [ ] Compare HTML-based and JSON-based content handling.
-- [ ] Identify duplicated editor functionality.
+- [ ] Identify reusable editor functionality.
 - [ ] Define a shared editor integration approach.
 - [ ] Establish a consistent content representation.
-- [ ] Preserve compatibility requirements identified during the audit.
+- [ ] Document content rendering and sanitization requirements.
 
-The preferred direction is to use a structured content representation such as TipTap JSON where appropriate. The final implementation must be validated against existing content and rendering requirements.
+The preferred direction is to use a structured content representation such as TipTap JSON where appropriate. The final implementation must be validated against platform content management and rendering requirements.
 
 ## 6. Backend Foundation
 
@@ -129,11 +128,11 @@ The preferred direction is to use a structured content representation such as Ti
 
 ### 6.2 Shared Backend Infrastructure
 
-Evaluate and prepare reusable infrastructure for:
+Prepare reusable infrastructure for:
 
 - [ ] Database access.
-- [ ] Authentication integration.
-- [ ] Authorization integration.
+- [ ] Authentication.
+- [ ] Authorization.
 - [ ] Request validation.
 - [ ] Error handling.
 - [ ] Logging.
@@ -145,8 +144,8 @@ Evaluate and prepare reusable infrastructure for:
 
 - [ ] Define the initial Platform Core boundary.
 - [ ] Identify shared infrastructure modules.
-- [ ] Identify existing CMS functionality.
-- [ ] Identify MatchIT-specific backend modules.
+- [ ] Define boundaries for CMS functionality.
+- [ ] Establish conventions for future business modules.
 - [ ] Remove unnecessary cross-module dependencies where appropriate.
 - [ ] Define communication conventions between modules.
 - [ ] Document ownership of shared services.
@@ -155,15 +154,15 @@ No business module should bypass platform security or access another module's in
 
 ## 7. Database Preparation
 
-### 7.1 Existing Database Assessment
+### 7.1 Database Assessment
 
-- [ ] Confirm the existing database configuration.
-- [ ] Review the current Prisma schema.
-- [ ] Identify reusable database models.
-- [ ] Identify MatchIT-specific models.
-- [ ] Identify models requiring future organization ownership.
-- [ ] Review migration history.
-- [ ] Identify data compatibility requirements.
+- [ ] Confirm the target PostgreSQL database configuration.
+- [ ] Review the initial Prisma schema.
+- [ ] Identify the core platform entities.
+- [ ] Identify relationships between platform entities.
+- [ ] Identify models requiring organization ownership.
+- [ ] Establish database migration conventions.
+- [ ] Identify data integrity requirements.
 
 ### 7.2 Database Foundation
 
@@ -179,18 +178,18 @@ The introduction of organization and tenant relationships will be implemented as
 
 ## 8. Authentication and Authorization Preparation
 
-- [ ] Document existing authentication behavior.
-- [ ] Identify reusable authentication primitives.
-- [ ] Identify MatchIT-specific authorization assumptions.
-- [ ] Separate authentication from business-specific role handling where appropriate.
-- [ ] Define the integration requirements for Platform Core.
-- [ ] Identify required frontend changes.
-- [ ] Identify required backend changes.
-- [ ] Document migration risks.
+- [ ] Define the initial authentication requirements.
+- [ ] Establish the authentication architecture.
+- [ ] Define the relationship between users and organizations.
+- [ ] Establish the distinction between authentication and authorization.
+- [ ] Define the initial platform authorization requirements.
+- [ ] Identify required frontend functionality.
+- [ ] Identify required backend functionality.
+- [ ] Document security requirements and risks.
 
-Existing roles such as `CANDIDATE`, `RECRUITER`, and `ADMIN` must remain associated with MatchIT until a deliberate integration strategy is implemented.
+The platform authorization model must be generic and independent of individual business modules.
 
-They must not be copied directly into the generic platform authorization model.
+Business modules may introduce their own permissions and role definitions, but these must integrate with the platform authorization mechanisms rather than bypass them.
 
 ## 9. Development Standards
 
@@ -211,7 +210,7 @@ They must not be copied directly into the generic platform authorization model.
 - [ ] Define integration testing conventions.
 - [ ] Define API testing conventions.
 - [ ] Establish baseline build verification.
-- [ ] Ensure migrated components have appropriate tests.
+- [ ] Ensure shared components have appropriate tests.
 
 ### 9.3 Development Workflow
 
@@ -222,26 +221,26 @@ They must not be copied directly into the generic platform authorization model.
 - [ ] Define a consistent development workflow.
 - [ ] Document common troubleshooting steps.
 
-## 10. Migration Tracking
+## 10. Development Tracking
 
-Every migration task must record:
+Every implementation task should record:
 
-- Source repository.
-- Original file or module.
+- Target repository.
+- Original or planned file or module.
 - Target location.
-- Migration classification.
+- Implementation classification.
 - Required changes.
 - Dependencies.
 - Tests performed.
-- Migration status.
+- Implementation status.
 
 Use the following statuses:
 
-- **NOT STARTED** — migration has not begun.
-- **IN PROGRESS** — migration is being implemented.
-- **BLOCKED** — migration depends on unresolved work.
-- **COMPLETED** — migration has been implemented and verified.
-- **REJECTED** — migration was evaluated and should not be performed.
+- **NOT STARTED** — implementation has not begun.
+- **IN PROGRESS** — implementation is being developed.
+- **BLOCKED** — implementation depends on unresolved work.
+- **COMPLETED** — implementation has been completed and verified.
+- **REJECTED** — the proposed implementation was evaluated and should not be performed.
 
 ## 11. Deliverables
 
@@ -251,13 +250,14 @@ The expected deliverables are:
 - Initial platform backend foundation.
 - Initial platform project structure.
 - Shared infrastructure inventory.
-- Approved reusable frontend components.
-- Approved reusable backend components.
-- Defined platform and MatchIT boundaries.
+- Reusable frontend component conventions.
+- Reusable backend infrastructure conventions.
+- Defined platform module boundaries.
 - Database preparation documentation.
-- Authentication and authorization integration requirements.
+- Authentication and authorization requirements.
 - Development and testing conventions.
-- Migration tracking documentation.
+- Local development setup documentation.
+- Development tracking documentation.
 
 ## 12. Phase Completion Criteria
 
@@ -266,31 +266,34 @@ Phase 1 is considered complete when:
 - [ ] Target project structures are established.
 - [ ] Frontend and backend development environments work.
 - [ ] Shared infrastructure has been identified and prepared.
-- [ ] Approved reusable components have been migrated or prepared.
-- [ ] Platform and MatchIT responsibilities are clearly separated.
-- [ ] Database migration requirements are documented.
-- [ ] Authentication integration requirements are documented.
+- [ ] Initial reusable components and services have been established.
+- [ ] Platform module boundaries are clearly defined.
+- [ ] Database requirements and migration conventions are documented.
+- [ ] Authentication and authorization requirements are documented.
 - [ ] Build and test processes are operational.
 - [ ] Development setup instructions are available.
-- [ ] Migration decisions are documented.
-- [ ] No unnecessary disruption has been introduced into the original MatchIT applications.
+- [ ] Architectural and implementation decisions are documented.
+- [ ] The platform can be developed independently.
 
 ## 13. Constraints and Risks
 
 | Risk | Mitigation |
 |---|---|
-| Migrating too much code too early | Migrate only audited and approved components |
-| Breaking existing MatchIT functionality | Preserve original repositories and validate changes |
-| Platform code retaining MatchIT dependencies | Define and review module boundaries |
-| Duplicate infrastructure | Inventory existing implementations before creating new ones |
+| Implementing too much functionality too early | Limit Phase 1 to the technical foundations required for subsequent development |
+| Unclear platform module boundaries | Define and review module responsibilities |
+| Duplicate infrastructure | Inventory existing platform implementations before creating new ones |
 | Premature architectural abstractions | Implement only what current platform requirements justify |
 | Inconsistent frontend and backend conventions | Establish shared development standards |
-| Database incompatibility | Validate migration requirements before schema changes |
+| Database design incompatibility | Validate database requirements before schema changes |
+| Security inconsistencies | Establish centralized authentication and authorization conventions |
+| Unnecessary dependencies | Keep the platform architecture modular and independently maintainable |
 
 ## 14. Expected Outcome
 
 At the end of Phase 1, the project should have a stable technical foundation for developing the CMS-Modular Platform.
 
-The frontend and backend should be prepared for independent platform development, while existing MatchIT functionality remains protected and available for controlled integration in a later phase.
+The frontend and backend should be operational, the project structure should be established, and the shared infrastructure and module boundaries should be clearly defined.
+
+The platform must be ready for the implementation of its core functionality as an independent product.
 
 The next development phase is **Phase 2 — Platform Core**.

@@ -163,7 +163,6 @@ These responsibilities must remain separate.
 
 Tasks:
 
-- [ ] Review reusable authentication infrastructure from MatchIT.
 - [ ] Define the platform authentication flow.
 - [ ] Implement login.
 - [ ] Implement logout and session invalidation where applicable.
@@ -375,7 +374,7 @@ Tasks:
 - [ ] Define indexes and uniqueness constraints.
 - [ ] Define foreign key behavior.
 - [ ] Create and review database migrations.
-- [ ] Verify migration behavior against existing data.
+- [ ] Verify migration behavior against existing platform data.
 - [ ] Add database-level integrity constraints where appropriate.
 
 The final schema must support users belonging to multiple organizations and having different roles in each organization.
@@ -469,11 +468,11 @@ Phase 2 is considered complete when:
 | Risk | Mitigation |
 |---|---|
 | Incorrect tenant isolation | Test tenant boundaries at service, API, and database levels |
-| Global roles become business-specific | Keep platform permissions separate from MatchIT roles |
+| Global roles become business-specific | Keep platform permissions separate from individual module permissions |
 | Frontend becomes the only authorization boundary | Enforce all protected operations in the backend |
 | Users have inconsistent memberships | Define membership lifecycle and integrity constraints |
 | Privilege escalation | Restrict role and permission administration |
-| Authentication migration introduces incompatibility | Validate existing MatchIT authentication requirements |
+| Authentication implementation introduces incompatibility | Validate authentication requirements against the platform architecture |
 | Excessive complexity in the initial role system | Start with a clear and manageable role-permission model |
 
 ## 16. Expected Outcome

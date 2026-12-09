@@ -89,7 +89,7 @@ The architecture must distinguish between:
 - Platform-managed data structures.
 - Module-owned data structures.
 
-Platform Core and business modules should not depend on arbitrary organization-defined collections for their essential internal domain models.
+Platform Core and platform modules should not depend on arbitrary organization-defined collections for their essential internal domain models.
 
 ## 5. Field Management
 

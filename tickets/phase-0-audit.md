@@ -1,81 +1,41 @@
-# Phase 0 – Technical Audit
+# Phase 0 – Technical Foundation and Requirements Validation
 
 **Project:** CMS-Modular Platform  
 **Status:** Completed – Initial Assessment  
-**Phase:** 0 – Technical Audit
+**Phase:** 0 – Technical Foundation and Requirements Validation
 
 ## 1. Purpose
 
-The purpose of this audit is to assess the existing MatchIT frontend and backend repositories and determine which parts can be reused, adapted, or isolated as modules within CMS-Modular Platform.
+The purpose of this assessment is to validate the technical foundations, architectural direction, and initial requirements of CMS-Modular Platform.
 
-The audit focuses on the existing architecture, authentication and authorization, database structure, business domains, CMS functionality, reusable infrastructure, and technical risks.
+The assessment focuses on the proposed architecture, frontend and backend technology choices, database structure, authentication and authorization, multi-tenancy, CMS functionality, module architecture, reusable infrastructure, and technical risks.
 
-The objective is to establish a controlled migration strategy rather than initiate a complete rewrite.
+The objective is to establish a validated technical foundation before implementation begins.
 
-## 2. Repositories Reviewed
+CMS-Modular Platform is an independent product with its own codebase, frontend, backend, database, infrastructure, and development lifecycle.
 
-The following repositories were reviewed:
+## 2. Technical Foundation
 
-- [matchit-frontend](https://github.com/Fehmi-Yildirim/matchit-frontend)
-- [matchit-backend](https://github.com/Fehmi-Yildirim/matchit-backend)
+The platform will be developed using a dedicated technology stack and project structure.
 
-The existing repositories will be preserved. Migration and integration should take place incrementally.
+The initial technology direction includes:
 
-## 3. Frontend Assessment
+### Frontend
 
-### 3.1 Technology Stack
-
-The existing frontend uses:
-
-- React 19
+- React
 - TypeScript
-- Vite 8
-- React Router 7
+- Vite
+- React Router
 - TipTap
 - DOMPurify
-- Vitest and React Testing Library
+- Vitest
+- React Testing Library
 
-### 3.2 Architecture
+### Backend
 
-The frontend uses a feature-oriented structure with areas such as:
-
-- Authentication
-- Candidates
-- Recruiters
-- Jobs
-- Applications
-- Matching
-- Skills
-- Administration
-
-Routing is managed through React Router with separate route guards for authenticated users and MatchIT-specific roles.
-
-The current structure provides a useful starting point. However, page components are partly centralized outside the feature folders. Further separation between shared platform components and module-specific functionality will be needed.
-
-### 3.3 Authentication
-
-Authentication is centralized through React Context.
-
-The access token is stored in `localStorage` and attached to API requests through a shared API client.
-
-The current route guards provide frontend navigation and user experience controls. They must not be considered security boundaries.
-
-**Assessment:**
-
-- Preserve and inspect reusable authentication infrastructure.
-- Reconsider token storage and session management.
-- Replace MatchIT-specific frontend role checks with platform permissions and organization context.
-- Keep MatchIT profile and business-role logic within the MatchIT module.
-
-## 4. Backend Assessment
-
-### 4.1 Technology Stack
-
-The backend uses:
-
-- NestJS 11
+- NestJS
 - TypeScript
-- Prisma 7
+- Prisma
 - PostgreSQL
 - JWT
 - Argon2
@@ -83,273 +43,315 @@ The backend uses:
 - Swagger
 - Jest and Supertest
 
-### 4.2 Architecture
+These technologies provide a foundation for a modular application with typed APIs, structured data access, authentication, validation, and automated testing.
 
-The backend follows a modular monolith architecture.
+Exact versions and dependency configurations should be established during Phase 1.
 
-The root application module registers separate modules for authentication, users, candidates, recruiters, companies, jobs, applications, matching, skills, content, and supporting infrastructure.
+## 3. Frontend Architecture Assessment
 
-This architecture aligns with the initial architectural direction of CMS-Modular Platform.
+### 3.1 Architecture
 
-The existing module structure should be preserved where practical, while introducing explicit platform and business-module boundaries.
+The frontend will use a feature-oriented structure with clear boundaries between platform functionality and individual modules.
 
-### 4.3 API Infrastructure
+The main areas include:
 
-The backend already provides:
+- Platform Core.
+- Static CMS.
+- Dynamic CMS.
+- Website and Portal Builder.
+- Application Builder.
+- Module Management.
+- Shared UI components.
+- Authentication and organization context.
 
-- Versioned API prefix (`api/v1`)
-- Global request validation
-- DTO transformation and validation
-- CORS configuration
-- Swagger documentation
-- Authentication guards
-- Rate limiting
+Routing will be managed through React Router.
 
-These are useful foundations for the platform backend.
+The frontend should provide a consistent platform shell containing shared navigation, organization selection, user controls, and module navigation.
+
+Module-specific pages and components should remain within their respective feature boundaries.
+
+### 3.2 Authentication and Session Management
+
+Authentication will be centralized through a shared frontend authentication context.
+
+The frontend will communicate with the backend through a shared API client.
+
+Session management must be designed with security in mind.
+
+The implementation should evaluate secure token handling, including the use of HttpOnly cookies with appropriate CSRF protection where applicable.
+
+Frontend route guards provide navigation and user experience controls. They must not be considered security boundaries.
+
+**Assessment:**
+
+- Establish a centralized authentication context.
+- Introduce organization selection and active organization context.
+- Use centralized permission-aware navigation.
+- Keep authorization enforcement on the backend.
+- Separate shared platform identity from module-specific profiles and functionality.
+
+## 4. Backend Architecture Assessment
+
+### 4.1 Architecture
+
+The backend will follow a modular monolith architecture.
+
+The root application module will register clearly separated modules for:
+
+- Authentication.
+- Users.
+- Organizations.
+- Memberships.
+- Roles and permissions.
+- Platform configuration.
+- Static CMS.
+- Dynamic CMS.
+- Module Management.
+- Shared infrastructure.
+
+Each module should have explicit responsibilities and controlled dependencies.
+
+The architecture should support independent development and testing of internal modules while maintaining a single deployable backend application initially.
+
+### 4.2 API Infrastructure
+
+The backend will establish standardized API infrastructure, including:
+
+- Versioned API prefix (`api/v1`).
+- Global request validation.
+- DTO transformation and validation.
+- CORS configuration.
+- Swagger documentation.
+- Authentication guards.
+- Authorization guards.
+- Rate limiting.
+- Consistent error handling.
+- Structured logging.
+
+These capabilities will provide a consistent foundation for platform and module APIs.
 
 ## 5. Authentication and Authorization
 
-The existing authentication system uses JWT and Argon2 password hashing.
-
-The JWT strategy retrieves the current user from the database and verifies the user's active status. This avoids relying exclusively on role information stored in a token.
-
-The current authorization model uses global MatchIT roles:
-
-- `CANDIDATE`
-- `RECRUITER`
-- `ADMIN`
-
-This model is specific to MatchIT and is not sufficient for a multi-tenant platform.
+The platform requires a centralized authentication and authorization model.
 
 ### Required Platform Model
 
-The platform should introduce:
+The initial model should introduce:
 
-- User
-- Organization
-- Membership
-- Role
-- Permission
+- User.
+- Organization.
+- Membership.
+- Role.
+- Permission.
 
 A user may belong to multiple organizations and have different permissions within each organization.
 
+The active organization context must be validated for organization-scoped operations.
+
 Authorization must be enforced centrally on the backend, including resource-level and organization-level access checks.
 
-MatchIT-specific profiles and roles should remain within the MatchIT module.
+Module-specific permissions must integrate with the platform authorization infrastructure without moving business-specific roles into Platform Core.
 
-## 6. Database and Domain Assessment
+## 6. Database and Domain Architecture
 
-The existing Prisma schema contains both general user/authentication entities and MatchIT-specific business entities.
+The platform will use PostgreSQL as its primary relational database and Prisma as its database access and schema management layer.
 
-The current database includes:
+The database architecture must support:
 
-- User
-- Candidate
-- Recruiter
-- Company
-- Job
-- Skill
-- CandidateSkill
-- JobRequirement
-- Match
-- Application
-- ContentPage
-- ContentTranslation
-- SystemSetting
-
-The schema does not currently contain a generic organization, membership, role, or permission model.
+- Platform-wide entities.
+- Organization-owned entities.
+- User memberships.
+- Roles and permissions.
+- CMS content and media metadata.
+- Dynamic data models and records.
+- Module-specific data.
 
 ### Domain Separation
 
-The following entities belong to the MatchIT business domain:
+The database architecture must distinguish between:
 
-- Candidate
-- Recruiter
-- Company
-- Job
-- Skill
-- CandidateSkill
-- JobRequirement
-- Match
-- Application
+**Platform Core entities:**
 
-The platform must distinguish between an Organization and a MatchIT Company.
+- User.
+- Organization.
+- Membership.
+- Role.
+- Permission.
+- Platform configuration.
 
-An Organization represents a platform tenant. A Company represents a business entity within the MatchIT domain.
+**Platform CMS entities:**
 
-These concepts must not be merged.
+- ContentPage.
+- ContentTranslation.
+- Media.
+- Collection.
+- FieldDefinition.
+- DynamicRecord.
 
-## 7. MatchIT Business Module Assessment
+**Module-specific entities:**
 
-### 7.1 Candidates
+Business modules may define their own domain entities and relationships within clearly established ownership boundaries.
 
-Candidate profiles, skills, CV management, and candidate-specific functionality belong to the MatchIT module.
+These concepts must not be merged into generic platform entities without an explicit architectural requirement.
 
-CV upload validation contains useful security measures, including MIME and file-signature checks.
+## 7. Platform Infrastructure
 
-The current file storage implementation uses the local filesystem.
+The platform should establish reusable infrastructure for capabilities shared across its modules.
 
-A reusable storage abstraction should be introduced at platform level. MatchIT can then use this infrastructure for CV storage.
+### 7.1 File and Media Storage
 
-A potential cleanup issue was identified: some file deletion operations swallow filesystem errors, which can leave orphaned files.
+A shared storage abstraction should support:
 
-### 7.2 Recruiters and Companies
+- File uploads.
+- File metadata.
+- File retrieval.
+- Access control.
+- File deletion.
+- Storage provider configuration.
 
-Recruiter profiles are directly associated with users.
+The abstraction should allow storage providers to be changed without requiring changes throughout the platform.
 
-A recruiter can create and manage a company through the current MatchIT implementation.
+File operations must handle failures consistently and avoid orphaned files where possible.
 
-The current model does not provide a generic organization membership system or a complete company membership workflow.
+### 7.2 Background Processing
 
-Recruiter and Company functionality should remain within MatchIT.
+Background processing may be introduced for operations that should not block normal API requests.
 
-Platform organizations and memberships should be implemented independently.
+Potential use cases include:
 
-### 7.3 Jobs
+- Scheduled publishing.
+- Large data operations.
+- Media processing.
+- Notifications.
+- Long-running application tasks.
 
-Job management includes creation, editing, publication, pausing, closing, and reopening.
+The implementation should be based on actual workload and operational requirements rather than introducing unnecessary infrastructure early.
 
-Job access is restricted through recruiter and company relationships.
+### 7.3 Logging and Monitoring
 
-This functionality is MatchIT-specific.
+The platform should establish consistent logging and monitoring foundations.
 
-### 7.4 Applications
+These should support:
 
-Applications connect candidates and jobs.
+- Application errors.
+- Relevant administrative actions.
+- Authentication and authorization events.
+- Application health.
+- Operational diagnostics.
 
-The service enforces ownership checks for candidates and company-scoped access for recruiters.
+Sensitive information must not be exposed through logs.
 
-CV access is restricted to the candidate or an authorized recruiter associated with the relevant company.
+## 8. Static CMS Assessment
 
-The existing resource-level authorization logic provides useful patterns, but must be integrated with the platform authorization model.
+The Static CMS will provide content management functionality for websites, portals, and other platform applications.
 
-### 7.5 Skills
+Current planned functionality includes:
 
-The Skills module currently provides a global MatchIT skill catalog.
+- Content pages.
+- Page hierarchies.
+- Multiple language translations.
+- Structured rich-text content.
+- Automatic or configurable slug generation.
+- Draft and publication handling.
+- Public content retrieval.
+- Administrative content management.
+- Content status management.
+- SEO metadata.
+- Navigation management.
+- Media management.
 
-It should remain within MatchIT during the initial migration.
-
-Other platform modules may require their own taxonomies or catalogs. The existing skill catalog should not automatically become a universal platform taxonomy.
-
-### 7.6 Matching
-
-Matching calculates compatibility between candidates and jobs based on weighted requirements.
-
-The implementation depends on Candidates, Jobs, Skills, and Company relationships.
-
-Matching should remain a separate domain module within MatchIT.
-
-Recalculation currently takes place synchronously. Background processing may be considered when workload and scale justify it.
-
-## 8. Existing Static CMS Assessment
-
-The existing Content module provides a useful foundation for the future Static CMS module.
-
-Current functionality includes:
-
-- Content pages
-- Multiple language translations
-- TipTap JSON content storage
-- Automatic slug generation
-- Draft and publication handling
-- Public content retrieval
-- Administrative content management
-- Content status management
-
-The database uses `ContentPage` and `ContentTranslation`.
-
-Supported content statuses are:
+The initial content architecture should support statuses such as:
 
 - `DRAFT`
 - `PUBLISHED`
 - `PRIVATE`
 - `ARCHIVED`
 
-Supported locales are currently hardcoded to English and Dutch.
+Supported locales must be configurable rather than hardcoded.
 
-The backend includes a TipTap JSON validator that restricts supported nodes, marks, and link formats.
+A TipTap JSON validator should restrict supported nodes, marks, and link formats to prevent unsupported or unsafe content.
 
-### Required Adaptations
+### Required Capabilities
 
-The existing Content module must be adapted to support:
+The Static CMS must support:
 
-- Organization-level content ownership
-- Organization-aware authorization
-- Configurable supported locales
-- Shared media and asset management
-- A clearly defined publication workflow
-- Future reusable content blocks and templates where required
+- Organization-level content ownership.
+- Organization-aware authorization.
+- Configurable supported locales.
+- Shared media and asset management.
+- A clearly defined publication workflow.
+- Reusable content blocks and templates where required.
 
-The existing content records and translations should be preserved during migration.
-
-**Recommendation:** Reuse the existing Content functionality selectively as the foundation for Static CMS instead of rebuilding it from scratch.
+Content ownership and publishing permissions must be enforced consistently.
 
 ## 9. Reusable Components and Infrastructure
 
-The following components are candidates for reuse:
+The following capabilities should be developed as shared platform infrastructure where appropriate:
 
 | Component | Assessment |
 |---|---|
-| NestJS modular architecture | Reuse |
-| Prisma and PostgreSQL | Reuse and extend |
-| API infrastructure | Reuse |
-| DTO validation | Reuse |
-| JWT and Argon2 primitives | Selective reuse |
-| Authentication context | Adapt |
-| Frontend API client | Reuse |
-| Shared UI components | Inspect and selectively reuse |
-| TipTap content validation | Reuse and extend |
-| Static CMS functionality | Selective reuse |
-| CV validation | Reuse where appropriate |
-| Local file storage | Replace with storage abstraction over time |
+| NestJS modular architecture | Establish as backend foundation |
+| Prisma and PostgreSQL | Establish as database foundation |
+| API infrastructure | Implement as shared infrastructure |
+| DTO validation | Implement centrally |
+| JWT and Argon2 primitives | Use for authentication |
+| Authentication context | Implement centrally |
+| Frontend API client | Implement as shared infrastructure |
+| Shared UI components | Establish reusable component library |
+| TipTap content validation | Implement and maintain within Static CMS |
+| File and media storage | Establish shared storage abstraction |
+| Logging | Implement as shared infrastructure |
+| Background processing | Introduce when required |
 
-All reusable components must be reviewed for platform compatibility before integration.
+Shared components must have clear ownership and documented responsibilities.
 
 ## 10. Technical Risks
 
-The audit identified the following architectural and technical risks.
+The initial assessment identified the following architectural and technical risks.
 
 ### 10.1 Multi-Tenancy
 
-The existing database does not provide organization-level tenant isolation.
+Organization-level tenant isolation is a foundational requirement.
 
-This is a foundational requirement and must be addressed before integrating multiple organizations into the platform.
+The platform must establish consistent tenant context and data access rules before organization-owned functionality is introduced.
 
 ### 10.2 Authorization
 
-Global MatchIT roles cannot provide the required platform-level permission model.
+A centralized permission model is required to support organization-aware access control.
 
 Backend authorization must support organization context, membership, permissions, and resource ownership.
 
-### 10.3 Authentication and Token Storage
+### 10.3 Authentication and Session Management
 
-The current frontend stores access tokens in `localStorage`.
+The platform must use a secure session and token strategy.
 
-The platform should evaluate its session and token strategy, including the security implications of XSS and the alternative of HttpOnly cookies with appropriate CSRF protection.
+The implementation should evaluate the security implications of different token storage approaches, including XSS and CSRF risks.
 
 ### 10.4 File Storage
 
-The current implementation uses local filesystem storage.
-
-A storage abstraction is required to support future storage providers and reliable file lifecycle management.
+A storage abstraction is required to support different storage providers and reliable file lifecycle management.
 
 ### 10.5 Module Boundaries
 
-Several MatchIT domains are closely connected.
+Platform capabilities and business-specific functionality must have explicit boundaries.
 
-The platform should establish explicit module interfaces and avoid uncontrolled dependencies between business modules.
+Modules should communicate through documented interfaces and avoid uncontrolled dependencies.
 
-### 10.6 Matching Scalability
+### 10.6 Dynamic CMS Complexity
 
-Synchronous matching recalculation may become expensive as data volume increases.
+Dynamic data models and configurable fields can introduce significant complexity.
 
-Background processing can be introduced when justified by actual workload.
+The initial implementation should validate the required use cases and persistence strategy before introducing advanced functionality.
 
 ### 10.7 CMS Extensibility
 
-The current CMS is relatively simple and tied to MatchIT's global administrator model.
+The Static CMS must support organization ownership, configurable languages, media management, and flexible publishing workflows.
 
-Organization ownership, configurable languages, media management, and more flexible publication workflows are required for platform use.
+### 10.8 Application Builder Scope
+
+The Application Builder must have a clearly defined initial scope.
+
+Advanced visual application building should not be introduced before the underlying component, module, and permission architecture has been validated.
 
 ## 11. Recommended Target Structure
 
@@ -357,61 +359,56 @@ The initial target architecture should distinguish between the following areas.
 
 ### Platform Core
 
-- Users
-- Organizations
-- Memberships
-- Roles
-- Permissions
-- Authentication
-- Platform configuration
+- Users.
+- Organizations.
+- Memberships.
+- Roles.
+- Permissions.
+- Authentication.
+- Platform configuration.
 
-### Platform Modules
+### Platform Capabilities
 
-- Static CMS
-- Dynamic CMS
-- Website and Portal Builder
-- Application Builder
-- Module Management
-
-### MatchIT Module
-
-- Candidates
-- Recruiters
-- Companies
-- Jobs
-- Skills
-- Matching
-- Applications
+- Static CMS.
+- Dynamic CMS.
+- Website and Portal Builder.
+- Application Builder.
+- Module Management.
 
 ### Shared Infrastructure
 
-- Database infrastructure
-- API infrastructure
-- File storage
-- Logging
-- Background processing
-- Validation
+- Database infrastructure.
+- API infrastructure.
+- File and media storage.
+- Logging.
+- Background processing.
+- Validation.
+- Testing infrastructure.
+
+### Business Modules
+
+Business-specific functionality should be implemented as separate modules using documented platform interfaces.
+
+Each module should have clear ownership of its domain logic, data, services, and frontend functionality.
 
 The exact module interfaces and dependencies will be defined during implementation planning.
 
-## 12. Migration Strategy
+## 12. Implementation Strategy
 
-A controlled migration is recommended.
+The recommended implementation sequence is:
 
-The existing MatchIT repositories should remain available throughout the process.
+1. Establish the independent platform codebase and development foundation.
+2. Implement Platform Core and its organization-aware data model.
+3. Establish authentication and authorization.
+4. Implement shared infrastructure and module boundaries.
+5. Develop Static CMS.
+6. Develop Dynamic CMS.
+7. Establish the module management system.
+8. Expand the Website and Portal Builder.
+9. Expand the Application Builder.
+10. Validate and extend the platform through practical module implementations.
 
-The recommended high-level sequence is:
-
-1. Establish the platform foundation and organization-aware data model.
-2. Introduce platform authentication and authorization.
-3. Establish shared infrastructure and module boundaries.
-4. Implement or migrate Static CMS with preservation of existing content.
-5. Introduce Dynamic CMS.
-6. Establish the module management system.
-7. Integrate MatchIT as the first business module.
-8. Migrate and validate existing MatchIT functionality incrementally.
-
-The exact migration order and data migration procedures should be finalized before implementation begins.
+Implementation should proceed incrementally, with each phase producing testable and documented results.
 
 ## 13. Open Technical Decisions
 
@@ -430,27 +427,24 @@ The following decisions require further design or validation:
 
 These decisions should not be prematurely locked without sufficient requirements and technical validation.
 
-## 14. Audit Conclusion
+## 14. Assessment Conclusion
 
-The existing MatchIT application provides a valuable technical and functional foundation for CMS-Modular Platform.
+CMS-Modular Platform has a defined initial architectural direction and a suitable technical foundation for implementation.
 
-Its modular backend architecture, database infrastructure, authentication primitives, API infrastructure, and existing Static CMS functionality offer several opportunities for reuse.
+The modular monolith approach, PostgreSQL database architecture, NestJS backend, React frontend, centralized authorization model, and shared infrastructure provide a basis for incremental development.
 
-However, MatchIT is currently a single business application with global roles and no generic tenant model.
+The most important architectural priorities are:
 
-The most important architectural changes are:
+1. Establish the independent platform foundation.
+2. Introduce multi-tenancy.
+3. Implement organization-aware authorization.
+4. Establish clear boundaries between Platform Core and business modules.
+5. Build shared infrastructure with explicit ownership.
+6. Develop Static CMS and Dynamic CMS as distinct platform capabilities.
+7. Introduce a controlled and extensible module system.
 
-1. Introduce multi-tenancy.
-2. Implement organization-aware authorization.
-3. Separate Platform Core from MatchIT business functionality.
-4. Establish explicit module boundaries.
-5. Introduce shared infrastructure where appropriate.
-6. Migrate existing functionality incrementally.
+A modular, incremental implementation is recommended.
 
-A complete rewrite is not recommended.
+**Phase 0 – Technical Foundation and Requirements Validation is complete at the initial assessment level.**
 
-The preferred approach is to preserve the existing MatchIT repositories and selectively migrate their functionality into the new platform architecture.
-
-**Phase 0 – Technical Audit is complete at the initial assessment level.**
-
-The next phase is to define the migration approach in detail and prepare the first implementation steps.
+The next phase is to establish the development foundation and prepare the first implementation milestones.

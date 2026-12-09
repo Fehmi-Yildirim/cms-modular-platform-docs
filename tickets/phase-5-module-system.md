@@ -15,10 +15,9 @@ Examples of potential modules include:
 - Asset Management.
 - Booking.
 - E-commerce.
-- MatchIT.
 - Project Management.
 
-The initial implementation will focus on trusted first-party modules developed and maintained within the platform ecosystem.
+The initial implementation will focus on trusted first-party modules developed and maintained within the platform.
 
 Arbitrary third-party executable code is explicitly outside the initial scope.
 
@@ -41,7 +40,7 @@ This phase includes:
 - Module data ownership.
 - Module communication conventions.
 
-A public marketplace, arbitrary third-party code execution, and fully automated external module installation are future capabilities.
+A public marketplace, arbitrary third-party code execution, and fully automated external module installation are outside the scope of this phase.
 
 ## 3. Module Architecture
 
@@ -82,7 +81,7 @@ Core capabilities maintained as part of the platform.
 
 **Business Modules**
 
-Independent business applications that extend the platform, such as CRM, HR, or MatchIT.
+Independent business applications that extend the platform, such as CRM or HR Management.
 
 **Extension Modules**
 
@@ -270,8 +269,8 @@ Example permission identifiers:
 - `crm.contacts.update`
 - `hr.employees.read`
 - `hr.employees.manage`
-- `matchit.jobs.read`
-- `matchit.jobs.manage`
+- `projects.tasks.read`
+- `projects.tasks.manage`
 
 The permission namespace should prevent collisions between modules.
 
@@ -540,4 +539,4 @@ At the end of Phase 5, the CMS-Modular Platform should provide a functional Modu
 
 Organizations should be able to activate and configure supported business modules, while the platform maintains control over module registration, permissions, dependencies, and lifecycle.
 
-The next development phase is **Phase 6 — MatchIT Integration**.
+The next development phase is **Phase 6 — Further Platform Development**.

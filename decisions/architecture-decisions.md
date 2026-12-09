@@ -9,7 +9,7 @@ It provides a central reference for:
 - Confirmed architectural decisions.
 - Provisional architectural decisions.
 - Open technical decisions.
-- Decisions requiring validation through the existing MatchIT codebase.
+- Decisions requiring technical validation.
 - The reasoning behind important architectural choices.
 
 The purpose is to maintain architectural consistency while avoiding premature technical commitments.
@@ -127,29 +127,7 @@ Executing external code introduces security, compatibility, deployment, and main
 - Module registration does not automatically imply permission to execute arbitrary code.
 - A public marketplace is a future capability.
 
-### ADR-005: MatchIT as the First Business Module
-
-**Status:** Accepted
-
-**Decision**
-
-MatchIT will become the first fully integrated business module of the CMS-Modular Platform.
-
-Existing MatchIT repositories and functionality must be preserved during the migration.
-
-**Reasoning**
-
-MatchIT provides an existing application and business domain that can validate the platform architecture in practice.
-
-**Consequences**
-
-- Existing code must be audited before migration.
-- Existing domain logic should be reused where appropriate.
-- MatchIT-specific roles must not become generic platform roles.
-- Platform infrastructure should be separated from MatchIT business functionality.
-- Integration should be incremental and testable.
-
-### ADR-006: Explicit Subsystem Boundaries
+### ADR-005: Explicit Subsystem Boundaries
 
 **Status:** Accepted
 
@@ -169,6 +147,25 @@ A modular platform must remain maintainable as functionality and the number of m
 - Cross-module dependencies must be documented.
 - Architecture changes must preserve subsystem boundaries.
 
+### ADR-006: Independent Platform Architecture
+
+**Status:** Accepted
+
+**Decision**
+
+CMS-Modular Platform will be developed and maintained as an independent product with its own codebase, frontend, backend, database, infrastructure, and development lifecycle.
+
+**Reasoning**
+
+The platform must have a clear architectural identity and remain independently maintainable and deployable.
+
+**Consequences**
+
+- Platform development must not depend on another application's codebase or infrastructure.
+- Platform services and business modules must follow the platform's own architecture.
+- Technical decisions must be evaluated against the platform's requirements.
+- The platform must maintain its own development, testing, and deployment processes.
+
 ## 4. Provisional Technical Decisions
 
 ### ADR-007: Backend Technology
@@ -177,25 +174,22 @@ A modular platform must remain maintainable as functionality and the number of m
 
 **Proposed Direction**
 
-Continue evaluating NestJS and TypeScript as the primary backend technology.
+Use NestJS and TypeScript as the primary backend technology.
 
 **Reasoning**
 
-The existing MatchIT backend already uses NestJS and TypeScript.
-
-Reusing this technology may reduce migration effort and preserve existing infrastructure and knowledge.
+NestJS provides a modular backend architecture, dependency injection, and a structured approach to building maintainable services.
 
 **Validation Required**
 
-- Review the existing backend architecture.
 - Evaluate module boundaries.
 - Review dependency injection.
-- Review authentication and authorization.
+- Evaluate authentication and authorization.
 - Review Prisma integration.
 - Evaluate long-term maintainability.
 - Identify any technical limitations.
 
-**Final Decision:** Pending Phase 0 audit.
+**Final Decision:** Pending technical validation.
 
 ### ADR-008: Frontend Technology
 
@@ -203,25 +197,23 @@ Reusing this technology may reduce migration effort and preserve existing infras
 
 **Proposed Direction**
 
-Continue evaluating React and TypeScript for the platform frontend.
+Use React and TypeScript for the platform frontend.
 
 **Reasoning**
 
-The existing MatchIT frontend already uses React and TypeScript.
-
-Reusing the existing technology may simplify integration and component reuse.
+React and TypeScript provide a component-based frontend architecture with strong typing and a broad ecosystem.
 
 **Validation Required**
 
-- Review the current frontend structure.
+- Evaluate the frontend structure.
 - Evaluate routing architecture.
 - Review state management.
-- Review component reuse.
+- Evaluate component reuse.
 - Evaluate application shell integration.
 - Review build and development tooling.
 - Evaluate long-term maintainability.
 
-**Final Decision:** Pending Phase 0 audit.
+**Final Decision:** Pending technical validation.
 
 ### ADR-009: Database Technology
 
@@ -229,24 +221,22 @@ Reusing the existing technology may simplify integration and component reuse.
 
 **Proposed Direction**
 
-Use PostgreSQL as the primary relational database and continue evaluating Prisma as the ORM and schema management tool.
+Use PostgreSQL as the primary relational database and Prisma as the ORM and schema management tool.
 
 **Reasoning**
 
-The existing MatchIT application already uses PostgreSQL and Prisma.
-
-These technologies are candidates for the shared platform infrastructure.
+PostgreSQL provides relational data management, transaction support, indexing, and JSONB capabilities. Prisma provides a typed data access layer and schema management workflow.
 
 **Validation Required**
 
-- Review existing database models.
+- Review proposed database models.
 - Evaluate tenant isolation.
 - Review migration requirements.
 - Evaluate relational data modeling.
 - Review Prisma compatibility.
 - Evaluate migration and deployment workflows.
 
-**Final Decision:** Pending Phase 0 audit.
+**Final Decision:** Pending technical validation.
 
 ### ADR-010: Rich Text Storage
 
@@ -262,13 +252,13 @@ Structured content provides a more predictable representation for editing, valid
 
 **Validation Required**
 
-- Audit existing MatchIT editor implementations.
+- Evaluate editor requirements.
 - Identify differences between HTML and JSON workflows.
-- Review existing stored content.
 - Define rendering and sanitization requirements.
 - Evaluate compatibility with Static CMS.
+- Define content versioning and storage requirements.
 
-**Final Decision:** Pending Phase 0 audit and content migration analysis.
+**Final Decision:** Pending technical validation.
 
 ## 5. Open Architectural Decisions
 
@@ -296,7 +286,7 @@ The following decisions must be evaluated before their respective implementation
 - Migration complexity.
 - Operational maintainability.
 
-**Decision Timing:** Before finalizing Phase 4 implementation.
+**Decision Timing:** Before finalizing Dynamic CMS implementation.
 
 ### ADR-012: Module Registration and Discovery
 
@@ -310,7 +300,7 @@ The following decisions must be evaluated before their respective implementation
 - How should module compatibility be validated?
 - How should module dependencies be resolved?
 
-**Decision Timing:** During Phase 5 design.
+**Decision Timing:** During Module System design.
 
 ### ADR-013: Module Lifecycle Management
 
@@ -325,7 +315,7 @@ The following decisions must be evaluated before their respective implementation
 - Should uninstallation be supported initially?
 - How should module data be preserved?
 
-**Decision Timing:** During Phase 5 design.
+**Decision Timing:** During Module System design.
 
 ### ADR-014: Module-to-Module Communication
 
@@ -343,7 +333,7 @@ Use explicit service contracts and, where useful, in-process events within the m
 - How should failures be handled?
 - How should circular dependencies be prevented?
 
-**Decision Timing:** During Phase 5 design and implementation.
+**Decision Timing:** During Module System design and implementation.
 
 ### ADR-015: Dynamic API Strategy
 
@@ -358,7 +348,7 @@ Use explicit service contracts and, where useful, in-process events within the m
 - How should API permissions be evaluated?
 - How should API versioning work?
 
-**Decision Timing:** During Phase 4 design.
+**Decision Timing:** During Dynamic CMS design.
 
 ### ADR-016: Frontend State Management
 
@@ -372,7 +362,7 @@ Use explicit service contracts and, where useful, in-process events within the m
 - Which shared state requires a central solution?
 - How should organization and module context be propagated?
 
-**Decision Timing:** During Phase 0 and Phase 1.
+**Decision Timing:** During frontend technical design.
 
 ### ADR-017: File and Media Storage
 
@@ -387,7 +377,7 @@ Use explicit service contracts and, where useful, in-process events within the m
 - How should tenant-specific media access be enforced?
 - How should file references be managed?
 
-**Decision Timing:** Before implementing the production-ready Static CMS media functionality.
+**Decision Timing:** Before implementing production-ready Static CMS media functionality.
 
 ### ADR-018: Background Processing
 
@@ -427,9 +417,9 @@ Organization-owned data must be protected against unauthorized cross-tenant acce
 
 Shared functionality should be implemented once when it genuinely belongs to the platform.
 
-### Incremental Migration
+### Independent Development
 
-Existing MatchIT functionality should be migrated in controlled steps.
+The platform must maintain its own codebase, infrastructure, and development lifecycle.
 
 ### Avoid Premature Complexity
 
@@ -437,7 +427,7 @@ Do not introduce microservices, distributed infrastructure, plugin execution env
 
 ### Technology Validation
 
-Technical choices should be supported by repository audits, implementation requirements, and practical evaluation.
+Technical choices should be supported by architectural requirements, practical evaluation, and implementation testing.
 
 ## 7. Decision-Making Process
 
@@ -448,7 +438,7 @@ New architectural decisions should follow this process:
 3. Identify realistic options.
 4. Evaluate advantages and disadvantages.
 5. Consider security and tenant isolation.
-6. Evaluate migration and compatibility implications.
+6. Evaluate implementation and compatibility implications.
 7. Select an approach.
 8. Document the reasoning.
 9. Define consequences and limitations.
@@ -498,12 +488,11 @@ This document must be maintained throughout the project.
 
 Tasks:
 
-- [ ] Review decisions after Phase 0 audit.
+- [ ] Review decisions after the initial technical audit.
 - [ ] Update provisional technology decisions.
-- [ ] Resolve decisions required by Phase 1.
+- [ ] Resolve decisions required by Platform Core implementation.
 - [ ] Resolve Dynamic CMS storage strategy before implementation is finalized.
-- [ ] Finalize Module System decisions during Phase 5.
-- [ ] Review MatchIT integration decisions during Phase 6.
+- [ ] Finalize Module System decisions during its design phase.
 - [ ] Record new architectural decisions when required.
 - [ ] Mark outdated decisions as superseded.
 - [ ] Keep related architecture documents consistent.
@@ -513,6 +502,7 @@ Tasks:
 The current direction is:
 
 - Modular monolith.
+- Independent platform architecture.
 - Multi-tenant architecture.
 - Centralized Platform Core.
 - Shared authentication and authorization.
@@ -522,7 +512,6 @@ The current direction is:
 - PostgreSQL and Prisma as provisional database choices.
 - React and TypeScript as provisional frontend choices.
 - NestJS and TypeScript as provisional backend choices.
-- MatchIT as the first integrated business module.
-- Incremental migration based on a technical audit.
+- Incremental implementation based on technical validation.
 
 This direction provides a foundation for implementation while preserving flexibility where technical validation is still required.

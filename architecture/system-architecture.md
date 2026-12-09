@@ -179,7 +179,6 @@ Examples include:
 - Booking and Scheduling.
 - E-commerce.
 - Project Management.
-- MatchIT.
 
 ### Responsibilities
 
@@ -236,28 +235,34 @@ The platform must support multiple organizations while ensuring that their data 
 - Users may have different roles in different organizations.
 - Cross-organization access must never be assumed or implicitly granted.
 
-The initial database isolation strategy will be selected after reviewing the existing database architecture and expected data requirements.
+The initial database isolation strategy will be selected after reviewing the database architecture and expected data requirements.
 
 ## 11. Shared Infrastructure
 
 The following capabilities are shared across platform components:
 
 ### Authentication and Authorization
+
 Centralized identity verification and permission enforcement.
 
 ### Database Infrastructure
+
 Shared database connectivity, transaction management, and migration infrastructure.
 
 ### API Infrastructure
+
 Consistent API conventions, validation, error handling, and documentation.
 
 ### File and Media Storage
+
 Shared infrastructure for storing and retrieving uploaded files and media.
 
 ### Logging and Auditing
+
 Centralized application logging and security-relevant audit events.
 
 ### Event Infrastructure
+
 A controlled internal event mechanism for communication between components.
 
 ## 12. Component Communication
@@ -343,15 +348,19 @@ Architectural boundaries should be validated through automated tests where pract
 The architecture will evolve in controlled stages.
 
 ### Initial Stage
+
 Establish the modular monolith and Platform Core.
 
 ### Functional Expansion
+
 Introduce Static CMS, Dynamic CMS, and the Module System.
 
 ### Application Integration
-Integrate MatchIT as the first application module.
+
+Introduce the Application Builder and develop business modules as independent extensions of the platform.
 
 ### Future Expansion
+
 Evaluate advanced application building, additional modules, external integrations, and possible service extraction.
 
 Architectural complexity should only be introduced when supported by concrete requirements.

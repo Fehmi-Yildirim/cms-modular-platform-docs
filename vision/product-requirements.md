@@ -108,7 +108,7 @@ Requirements use the following priority levels:
 - **SHOULD** – Support reusable field definitions.
 - **COULD** – Support advanced computed fields.
 
-The underlying data storage strategy must be evaluated during the architecture and implementation planning phases. Possible approaches include relational tables, JSONB-based storage, or a hybrid model. No specific approach is mandated by this document.
+The underlying data storage strategy must be evaluated during the architecture and implementation planning phases. Possible approaches include relational tables, JSONB-based storage, or a hybrid model. The selected approach must be compatible with the platform's database architecture and documented before implementation.
 
 ### 5.2 Collections and Records
 
@@ -177,22 +177,9 @@ Platform-level module availability determines which modules are registered and a
 
 Arbitrary execution of untrusted third-party code is not part of the initial module system.
 
-## 9. MatchIT Integration
+## 9. Non-Functional Requirements
 
-- **MUST** – Preserve the existing MatchIT application during platform development.
-- **MUST** – Preserve the existing MatchIT repositories and maintain a controlled migration strategy.
-- **MUST** – Avoid disrupting the existing MatchIT application during platform development and migration.
-- **MUST** – Identify reusable technical components.
-- **MUST** – Separate generic platform functionality from MatchIT business logic.
-- **MUST** – Define MatchIT as an independently managed application module.
-- **SHOULD** – Reuse existing content management functionality where technically appropriate.
-- **SHOULD** – Minimize unnecessary rewrites of proven functionality.
-
-MatchIT integration must follow an incremental and controlled approach. Existing functionality must be audited before migration or replacement decisions are made.
-
-## 10. Non-Functional Requirements
-
-### 10.1 Security
+### 9.1 Security
 
 - **MUST** – Enforce backend authorization.
 - **MUST** – Prevent cross-organization data access.
@@ -202,14 +189,14 @@ MatchIT integration must follow an incremental and controlled approach. Existing
 - **MUST** – Ensure organization-scoped operations use a validated organization context.
 - **SHOULD** – Maintain security audit logs.
 
-### 10.2 Performance
+### 9.2 Performance
 
 - **MUST** – Avoid unnecessary database queries.
 - **MUST** – Support pagination for potentially large datasets.
 - **SHOULD** – Provide appropriate database indexing.
 - **SHOULD** – Support caching where beneficial.
 
-### 10.3 Maintainability
+### 9.3 Maintainability
 
 - **MUST** – Maintain clear architectural boundaries.
 - **MUST** – Use consistent coding conventions.
@@ -217,44 +204,44 @@ MatchIT integration must follow an incremental and controlled approach. Existing
 - **MUST** – Document important architectural decisions.
 - **SHOULD** – Maintain automated quality checks.
 
-### 10.4 Reliability
+### 9.4 Reliability
 
 - **MUST** – Provide consistent error handling.
 - **MUST** – Protect data integrity.
-- **MUST** – Ensure database migrations preserve existing data and maintain data integrity.
+- **MUST** – Ensure database migrations preserve data integrity.
 - **SHOULD** – Support database backups and recovery procedures.
 - **SHOULD** – Provide application logging and monitoring.
 - **SHOULD** – Support structured application health checks.
 
-### 10.5 Auditability
+### 9.5 Auditability
 
 - **MUST** – Maintain traceability for important changes to platform and organization data.
 - **SHOULD** – Record relevant administrative and security-related actions.
 - **SHOULD** – Make audit information accessible to authorized administrators.
 
-## 11. Initial Release Scope
+## 10. Initial Release Scope
 
 The initial implementation will prioritize:
 
-1. Technical audit and controlled migration.
-2. Platform Core.
-3. Static CMS.
-4. Initial Dynamic CMS capabilities.
-5. Basic Module System.
-6. MatchIT integration.
+1. Technical foundation and requirements validation.
+2. Development Foundation.
+3. Platform Core.
+4. Static CMS.
+5. Initial Dynamic CMS capabilities.
+6. Basic Module System.
 
 Advanced visual application building, external module marketplaces, and complex workflow automation are not required for the initial release.
 
 The initial release should establish a stable architectural foundation that allows these capabilities to be introduced incrementally in future development phases.
 
-## 12. Requirement Governance
+## 11. Requirement Governance
 
 Requirements must be reviewed when:
 
 - New platform capabilities are proposed.
 - Architectural decisions affect existing requirements.
 - Security or data isolation requirements change.
-- Integration requirements are introduced.
+- New module or subsystem integration requirements are introduced.
 - Initial release scope changes.
 
 Each implemented requirement should eventually be traceable to development tasks and automated or documented acceptance criteria.

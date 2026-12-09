@@ -6,6 +6,8 @@ CMS-Modular Platform is a modular software foundation that enables organizations
 
 The platform combines content management, application development, and extensible business functionality within a unified architecture.
 
+CMS-Modular Platform is an independent product with its own codebase, frontend, backend, database, infrastructure, and development lifecycle.
+
 ## Project Objective
 
 To develop a flexible, scalable, and extensible platform architecture in which functionality can be added, configured, and managed as independent modules.
@@ -32,26 +34,28 @@ The platform is designed to support both non-technical users and software develo
 - **Scalability:** The architecture supports future growth and expansion.
 - **Maintainability:** Clear boundaries exist between the platform core and individual modules.
 - **API-first:** Platform functionality is accessible through standardized interfaces.
+- **Independence:** The platform has its own architecture, infrastructure, and development lifecycle.
 
 ## Development Approach
 
 The initial implementation will follow a modular monolith architecture. This keeps the initial system manageable while maintaining clear internal boundaries between its components.
 
-Existing functionality from MatchIT will be evaluated for reusability. The existing MatchIT application must remain intact and operational throughout the development process. Ultimately, MatchIT will be integrated as the first business application module.
+All platform functionality will be designed and developed according to the requirements and architectural principles of the CMS-Modular Platform.
+
+The platform will have its own codebase, frontend, backend, database, infrastructure, and development lifecycle. Its architecture and implementation will remain independent and self-contained.
 
 ## Development Phases
 
-0. Technical audit of the existing MatchIT codebase.
-1. Controlled migration of reusable functionality.
+1. Establishment of the independent platform foundation.
 2. Development of the Platform Core.
 3. Development of the Static CMS.
 4. Development of the Dynamic CMS.
 5. Development of the Module System.
-6. Integration of MatchIT as the first application module.
+6. Development and expansion of the Website & Portal Builder and Application Builder.
 
 ## Repository Structure
 
 - `vision/` – Project vision and product requirements.
 - `architecture/` – Technical architecture documentation.
 - `roadmap/` – Development roadmap.
-- `tickets/` – Development tasks and implementation phases
+- `tickets/` – Development tasks and implementation phases.

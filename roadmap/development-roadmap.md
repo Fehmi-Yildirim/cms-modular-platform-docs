@@ -4,11 +4,11 @@
 
 This roadmap defines the planned development phases for the CMS-Modular Platform.
 
-The goal is to establish a reusable modular platform while preserving and selectively reusing the existing MatchIT application.
+The goal is to establish a reusable, modular platform as a fully independent product with its own codebase, frontend, backend, database, infrastructure, and development lifecycle.
 
 Development will follow a phased approach. Each phase should produce a clearly defined result and provide a stable foundation for subsequent work.
 
-The roadmap is a planning document, not a fixed implementation specification. Findings from the technical audit may require changes to the order, scope, or implementation of individual phases.
+The roadmap is a planning document, not a fixed implementation specification. Technical findings and implementation experience may require changes to the order, scope, or implementation of individual phases.
 
 ## 2. Development Principles
 
@@ -16,92 +16,100 @@ The following principles guide the development process:
 
 - Build a modular monolith before considering microservices.
 - Establish multi-tenancy and authorization foundations early.
-- Reuse existing MatchIT functionality only after technical evaluation.
-- Preserve the existing MatchIT application during the transition.
 - Keep platform functionality separate from business-specific modules.
-- Prefer incremental migration over large-scale rewrites.
+- Maintain clear ownership of platform components and module functionality.
+- Prefer incremental development over large-scale rewrites.
 - Define clear deliverables and acceptance criteria for every phase.
 - Validate architectural decisions against practical implementation requirements.
+- Keep the platform independently buildable, deployable, and maintainable.
 
 ## 3. Development Phases
 
-### Phase 0 — Technical Audit
+### Phase 0 — Technical Foundation and Requirements Validation
 
 **Objective**
 
-Understand the existing MatchIT applications and identify which parts can be reused, refactored, replaced, or isolated.
+Validate the platform's technical foundations, requirements, and architectural assumptions before major implementation work begins.
 
 **Main activities**
 
-- Inspect the frontend and backend repositories.
-- Review the existing application architecture and folder structures.
-- Analyze dependencies, libraries, and framework versions.
-- Review database models, relationships, and migrations.
-- Identify existing authentication and authorization mechanisms.
-- Review API endpoints and service boundaries.
-- Inspect existing CMS functionality.
-- Review automated tests and current test coverage.
-- Identify duplicated functionality and architectural inconsistencies.
-- Identify MatchIT-specific business logic.
-- Document technical risks and migration requirements.
+- Review the platform requirements and architecture documentation.
+- Validate the proposed frontend and backend technology stacks.
+- Review the proposed database architecture and data models.
+- Validate the modular monolith architecture.
+- Review authentication and authorization requirements.
+- Define organization and tenant isolation requirements.
+- Review the proposed CMS capabilities.
+- Validate module architecture requirements.
+- Identify dependencies, technical constraints, and implementation risks.
+- Define initial development conventions and quality standards.
+- Identify unresolved architectural questions.
 
 **Deliverables**
 
-- Frontend technical audit.
-- Backend technical audit.
-- Database and data model assessment.
-- Reusable component inventory.
-- MatchIT domain logic inventory.
+- Validated technical foundation.
+- Frontend and backend technology assessment.
+- Database architecture assessment.
+- Initial implementation architecture.
 - Technical risk assessment.
-- Recommended migration strategy.
+- Documented architectural questions and decisions.
+- Initial development plan.
 
 **Exit criteria**
 
-- Existing application architecture is sufficiently understood.
-- Reusable and MatchIT-specific functionality has been identified.
-- Major technical risks are documented.
-- A validated initial migration strategy is available.
+- The platform architecture is sufficiently defined to begin implementation.
+- Major technology choices and technical constraints are documented.
+- Core security and multi-tenancy requirements are understood.
+- Initial implementation priorities are established.
+- Major architectural risks and unresolved questions are documented.
 
 **Dependencies**
 
 None. This is the starting phase.
 
-### Phase 1 — Controlled Migration
+### Phase 1 — Development Foundation
 
 **Objective**
 
-Prepare the existing MatchIT codebase for integration into the new platform architecture without disrupting the existing application.
+Establish the independent codebase, project structure, and development infrastructure required to build the CMS-Modular Platform.
 
 **Main activities**
 
-- Establish the target repository and project structure.
-- Identify reusable frontend and backend foundations.
-- Extract or refactor shared functionality where appropriate.
-- Establish clear boundaries between platform and MatchIT functionality.
-- Consolidate duplicated infrastructure where justified.
-- Align development tooling and coding conventions.
-- Establish baseline testing and build processes.
-- Document migration decisions and unresolved technical questions.
+- Establish the platform repositories and project structure.
+- Set up the frontend and backend applications.
+- Configure the development environment.
+- Establish coding conventions and shared configuration.
+- Configure dependency management.
+- Establish build and testing processes.
+- Configure database connectivity and migrations.
+- Introduce logging and error-handling foundations.
+- Establish environment-specific configuration.
+- Configure initial CI processes.
+- Document setup and development procedures.
 
 **Deliverables**
 
 - Initial platform frontend foundation.
 - Initial platform backend foundation.
-- Defined module and feature boundaries.
-- Reusable infrastructure components.
-- Documented migration results.
-- Working development and build environments.
+- Defined project and repository structure.
+- Configured development environments.
+- Database connectivity and migration setup.
+- Baseline testing and build processes.
+- Initial CI configuration.
+- Development documentation.
 
 **Exit criteria**
 
-- The platform foundations can be developed independently of MatchIT-specific business functionality.
-- Existing MatchIT functionality remains available in its original environment.
-- Shared components have documented ownership and responsibilities.
-- The migration approach is validated.
+- The frontend and backend applications can be developed independently.
+- The development environment can be set up consistently.
+- The applications build successfully.
+- Database connectivity and migrations work.
+- Automated tests can be executed.
+- Development and build procedures are documented.
 
 **Dependencies**
 
-- Phase 0 — Technical Audit.
+- Phase 0 — Technical Foundation and Requirements Validation.
 
 ### Phase 2 — Platform Core
 
@@ -145,7 +153,7 @@ Build the foundational services required by all platform features and modules.
 
 **Dependencies**
 
-- Phase 1 — Controlled Migration.
+- Phase 1 — Development Foundation.
 
 ### Phase 3 — Static CMS
 
@@ -209,7 +217,7 @@ Build the infrastructure for managing structured data and dynamic content withou
 - Establish tenant-aware data access.
 - Provide APIs for dynamic data.
 - Implement permission-aware data operations.
-- Evaluate and implement the selected persistence strategy.
+- Validate the selected persistence strategy.
 - Establish validation and data integrity mechanisms.
 
 **Deliverables**
@@ -278,79 +286,22 @@ Initially, the platform will support trusted first-party modules. Arbitrary thir
 - Module permissions integrate with Platform Core.
 - Module-specific data and services have clear ownership.
 - Modules can integrate without bypassing platform security.
-- The architecture supports the integration of MatchIT as a business module.
+- The architecture supports independently developed business modules.
 
 **Dependencies**
 
 - Phase 2 — Platform Core.
 - Phase 3 — Static CMS and Phase 4 — Dynamic CMS provide capabilities that modules may use, but not every module must depend on both.
 
-### Phase 6 — MatchIT Integration
-
-**Objective**
-
-Integrate MatchIT as the first major business module running on the CMS-Modular Platform.
-
-**Main activities**
-
-- Define the MatchIT module boundaries.
-- Isolate MatchIT-specific domain logic.
-- Map existing MatchIT functionality to the platform architecture.
-- Integrate MatchIT with Platform Core authentication and authorization.
-- Integrate organization and membership concepts.
-- Connect MatchIT functionality to platform APIs where appropriate.
-- Migrate or adapt existing data models where required.
-- Integrate the MatchIT frontend into the module system.
-- Validate existing workflows.
-- Perform integration, regression, and security testing.
-
-Potential MatchIT domain areas include:
-
-- Candidates.
-- Recruiters.
-- Companies.
-- Jobs.
-- Skills.
-- Matching.
-- Applications.
-
-These domain areas remain MatchIT-specific unless a separate architectural decision establishes that a capability belongs in Platform Core.
-
-**Deliverables**
-
-- MatchIT module architecture.
-- Integrated MatchIT backend functionality.
-- Integrated MatchIT frontend functionality.
-- Platform-based authentication and authorization.
-- Organization-aware MatchIT functionality.
-- Documented data migration or compatibility strategy.
-- End-to-end integration tests.
-
-**Exit criteria**
-
-- MatchIT operates as an integrated platform module.
-- MatchIT uses the platform's shared authentication and authorization infrastructure.
-- MatchIT-specific business logic remains separated from generic platform functionality.
-- Existing core MatchIT workflows work as expected.
-- Tenant boundaries and permissions are enforced.
-- Integration and regression tests pass.
-
-**Dependencies**
-
-- Phase 2 — Platform Core.
-- Phase 5 — Module System.
-- Phases 3 and 4 should be integrated where MatchIT requires their capabilities.
-
 ## 4. Phase Dependency Overview
 
 The intended dependency structure is:
 
-1. Phase 0 establishes the technical understanding required for all subsequent work.
-2. Phase 1 prepares the codebase and development foundations.
+1. Phase 0 establishes the technical understanding required for implementation.
+2. Phase 1 establishes the independent codebase and development foundations.
 3. Phase 2 establishes the shared platform infrastructure.
 4. Phase 3 and Phase 4 build on Platform Core.
 5. Phase 5 establishes the module integration infrastructure.
-6. Phase 6 integrates MatchIT using the platform foundations and module system.
 
 Some phases may overlap when their boundaries and dependencies are sufficiently clear.
 
@@ -366,6 +317,7 @@ The following requirements apply throughout development.
 - Avoid unnecessary dependencies between subsystems.
 - Document significant architectural decisions.
 - Prefer maintainable and testable implementations.
+- Keep the platform independently buildable and deployable.
 
 ### Security
 
@@ -396,13 +348,13 @@ The following risks should be monitored:
 
 | Risk | Mitigation |
 |---|---|
-| Existing MatchIT architecture differs from initial assumptions | Complete Phase 0 before finalizing migration decisions |
-| Excessive refactoring delays platform development | Prefer incremental migration |
+| Technical assumptions prove incorrect during implementation | Validate architecture and technology choices before committing to major implementation work |
+| Excessive abstraction delays platform development | Prefer practical solutions that address established requirements |
 | Platform and business logic become tightly coupled | Define and enforce subsystem boundaries |
 | Tenant isolation is implemented inconsistently | Establish shared authorization and tenant-context mechanisms early |
 | Dynamic CMS requirements become too complex | Validate use cases and persistence strategy before implementation |
 | Module system becomes unnecessarily generic | Start with trusted first-party modules and practical integration requirements |
-| Existing MatchIT workflows break during integration | Maintain regression tests and preserve the original application during migration |
+| Platform subsystems become difficult to maintain independently | Establish clear ownership, interfaces, and automated tests |
 
 ## 7. Planning and Scope Management
 
@@ -419,13 +371,13 @@ Before implementation begins, the relevant phase should have:
 
 Changes to scope or architecture should be documented and reviewed before they affect dependent phases.
 
-Implementation details should remain flexible when they have not yet been validated through the technical audit.
+Implementation details should remain flexible when they have not yet been validated through technical analysis or practical implementation.
 
 ## 8. Initial Development Priority
 
-The immediate priority is **Phase 0 — Technical Audit**.
+The immediate priority is **Phase 0 — Technical Foundation and Requirements Validation**.
 
-No major architectural migration should begin before the existing MatchIT applications have been reviewed sufficiently to identify reusable components, technical constraints, and migration risks.
+Major implementation work should begin only after the platform's core architecture, technology choices, security requirements, and technical constraints have been reviewed sufficiently.
 
 The first implementation milestone is not a complete platform. It is a validated technical foundation from which the platform can be developed incrementally.
 
@@ -433,12 +385,11 @@ The first implementation milestone is not a complete platform. It is a validated
 
 | Phase | Status |
 |---|---|
-| Phase 0 — Technical Audit | Planned |
-| Phase 1 — Controlled Migration | Planned |
+| Phase 0 — Technical Foundation and Requirements Validation | Planned |
+| Phase 1 — Development Foundation | Planned |
 | Phase 2 — Platform Core | Planned |
 | Phase 3 — Static CMS | Planned |
 | Phase 4 — Dynamic CMS | Planned |
 | Phase 5 — Module System | Planned |
-| Phase 6 — MatchIT Integration | Planned |
 
 The roadmap will be updated as technical findings, implementation progress, and architectural decisions become available.

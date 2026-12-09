@@ -69,7 +69,6 @@ Tasks:
 - [ ] Define content validation rules.
 - [ ] Define rendering requirements.
 - [ ] Define content version compatibility.
-- [ ] Review compatibility with existing MatchIT content.
 - [ ] Add automated tests.
 
 The preferred direction is to use TipTap JSON for rich-text content, subject to validation during implementation.
@@ -107,8 +106,7 @@ The initial block system should remain manageable and extensible without becomin
 
 ### 4.1 Editor Architecture
 
-- [ ] Review the existing MatchIT TipTap implementations.
-- [ ] Define a shared editor integration.
+- [ ] Define a shared TipTap editor integration.
 - [ ] Establish a consistent structured content format.
 - [ ] Define supported extensions.
 - [ ] Define editor configuration.

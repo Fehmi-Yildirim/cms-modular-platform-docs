@@ -6,7 +6,7 @@ This document defines the frontend architecture of CMS-Modular Platform.
 
 It describes the frontend application structure, architectural boundaries, routing, shared components, state management, API communication, and module integration.
 
-The frontend must provide a consistent user experience while supporting multiple platform components and independently developed modules.
+The frontend must provide a consistent user experience while supporting the platform's core functionality, CMS capabilities, application builders, and independently developed business modules.
 
 ## 2. Architectural Principles
 
@@ -28,6 +28,7 @@ The frontend will initially be implemented as one application.
 The application will contain several logically separated areas:
 
 ### Platform Shell
+
 Provides the common application environment.
 
 Responsibilities:
@@ -41,6 +42,7 @@ Responsibilities:
 - Permission-aware navigation.
 
 ### Platform Features
+
 Contains functionality shared across the platform.
 
 Examples:
@@ -53,17 +55,22 @@ Examples:
 - Module management.
 
 ### CMS Features
+
 Contains content management functionality.
 
 Examples:
+- Static CMS.
+- Dynamic CMS.
 - Page management.
 - Rich-text editor.
 - Media library.
 - Navigation management.
 - Translation management.
 - Publishing workflows.
+- Collection management.
 
 ### Application Features
+
 Contains functionality related to application configuration and management.
 
 Examples:
@@ -71,15 +78,18 @@ Examples:
 - Application configuration.
 - Application navigation.
 - Application permissions.
+- Website and portal configuration.
 
 ### Module Features
+
 Contains the frontend functionality of registered business modules.
 
 Examples:
 - CRM.
 - HR Management.
 - Asset Management.
-- MatchIT.
+- Booking.
+- E-commerce.
 
 ## 4. Proposed Folder Structure
 
@@ -136,11 +146,11 @@ src/
 
 This structure is a target proposal, not an instruction to create all directories immediately.
 
-The final structure must be validated against the existing frontend codebase before implementation.
+The final structure must be validated against the frontend codebase before implementation.
 
 ## 5. Routing Architecture
 
-Routing must support both platform functionality and registered modules.
+Routing must support platform functionality and registered modules.
 
 ### Platform Routes
 
@@ -173,7 +183,7 @@ Modules must be able to register their own routes through a controlled routing i
 
 Example:
 
-`/apps/matchit/...`
+`/apps/:moduleId/...`
 
 A module must not be able to override protected platform routes.
 
@@ -182,18 +192,23 @@ A module must not be able to override protected platform routes.
 The frontend should provide reusable layouts.
 
 ### Authentication Layout
+
 Used for login, registration, password recovery, and other authentication screens.
 
 ### Platform Layout
+
 Used for general platform administration.
 
 ### CMS Layout
+
 Used for content management workflows.
 
 ### Application Layout
+
 Used for configurable business applications.
 
 ### Module Layout
+
 Used by modules that require their own navigation or application structure.
 
 Layouts should share common visual components wherever appropriate.
@@ -225,6 +240,7 @@ Examples:
 - User management table.
 - Page editor.
 - Collection builder.
+- Application configuration forms.
 
 ### Module Components
 
@@ -262,7 +278,7 @@ The backend remains the authoritative source for permission enforcement.
 
 ### Feature State
 
-Contains state belonging to individual features, such as CMS editing or collection management.
+Contains state belonging to individual features, such as CMS editing, collection management, and application configuration.
 
 ### Server State
 
@@ -342,9 +358,9 @@ The editor should support:
 - Tables where appropriate.
 - Extensible editor functionality.
 
-TipTap is a candidate technology because it is already used in MatchIT.
+TipTap is a candidate technology.
 
-The existing editor implementations must be audited before deciding how they will be consolidated.
+The existing editor implementations, if any, must be audited before deciding how they will be consolidated.
 
 The preferred direction is to use a consistent structured document format rather than maintaining multiple incompatible editor formats.
 
@@ -401,15 +417,19 @@ Technical details should be logged appropriately without exposing sensitive info
 The frontend should include:
 
 ### Unit Tests
+
 For utilities, hooks, and isolated component logic.
 
 ### Component Tests
+
 For reusable components and feature interactions.
 
 ### Integration Tests
+
 For routing, authentication, API integration, and feature workflows.
 
 ### End-to-End Tests
+
 For critical user journeys such as login, organization selection, content editing, and publishing.
 
 ## 17. Accessibility and Responsiveness
@@ -453,6 +473,6 @@ The following choices require technical validation:
 
 ## 20. Guiding Principle
 
-The frontend must function as a unified platform experience while preserving the independence of its features and modules.
+The frontend must function as a unified platform experience while preserving the independence of its core features and business modules.
 
 The architecture should make it possible to introduce new functionality without creating unnecessary dependencies between existing components.

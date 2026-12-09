@@ -12,11 +12,9 @@ The database must provide a consistent and secure foundation for the platform wh
 
 The initial database architecture will use a relational database.
 
-PostgreSQL is the preferred candidate because it is already used by MatchIT and supports the relational data structures required by the platform.
+PostgreSQL is the selected database technology for the platform because it supports the relational data structures and data integrity requirements of the system.
 
-Prisma ORM is the preferred candidate for database access and schema management.
-
-Both choices must be validated during the technical audit before final implementation.
+Prisma ORM is selected for database access and schema management.
 
 ### Initial Principles
 
@@ -315,7 +313,7 @@ Proposed attributes:
 - Content publishing status must be explicit.
 - Historical revisions must be distinguishable from current content.
 
-The exact content representation must be validated against the existing MatchIT implementation.
+The exact content representation must be validated against platform content storage and rendering requirements.
 
 ## 12. Dynamic CMS Data Model
 
@@ -488,7 +486,7 @@ Requirements:
 - Production migrations must follow a controlled deployment process.
 - Rollback or recovery procedures must be documented.
 
-The existing MatchIT database must not be modified as part of the platform development without a reviewed migration plan.
+Database migrations must apply exclusively to the platform database.
 
 ## 19. Data Ownership and Boundaries
 

@@ -22,7 +22,6 @@ Examples of potential modules:
 - Booking and Scheduling
 - Project Management
 - E-commerce
-- MatchIT
 
 The Module System must make these capabilities available through a consistent platform experience.
 
@@ -67,7 +66,6 @@ Examples:
 - HR Management
 - Asset Management
 - Booking
-- MatchIT
 
 They are developed and maintained as trusted platform extensions.
 
@@ -341,7 +339,6 @@ For example:
 | HR | Employees, departments, contracts |
 | Asset Management | Assets, locations, maintenance |
 | Booking | Reservations, availability, resources |
-| MatchIT | Candidates, recruiters, jobs, applications |
 
 Platform Core owns shared identity, organization, membership, and authorization data.
 
@@ -397,23 +394,7 @@ Database migrations must be managed through reviewed deployment procedures.
 
 Module activation must not automatically execute arbitrary installation scripts.
 
-## 20. MatchIT as the First Business Module
-
-MatchIT will serve as the first major business module integration.
-
-The integration process must:
-
-- Preserve existing MatchIT functionality.
-- Identify reusable platform capabilities.
-- Separate recruitment-specific business logic.
-- Replace application-specific authentication dependencies where appropriate.
-- Integrate with centralized organizations and permissions.
-- Define MatchIT module routes and navigation.
-- Establish module-specific data ownership.
-
-The existing MatchIT repositories must remain intact throughout the migration and integration process.
-
-## 21. Future Module Marketplace
+## 20. Future Module Marketplace
 
 A future module marketplace may support:
 
@@ -427,7 +408,7 @@ A future module marketplace may support:
 
 This capability is outside the initial release scope.
 
-## 22. Open Architectural Decisions
+## 21. Open Architectural Decisions
 
 The following decisions require further technical investigation:
 
@@ -442,7 +423,7 @@ The following decisions require further technical investigation:
 - Event contract conventions.
 - Future external module security model.
 
-## 23. Guiding Principle
+## 22. Guiding Principle
 
 The Module System must make the platform extensible without compromising the integrity of its core architecture.
 
