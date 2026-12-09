@@ -1,18 +1,20 @@
-# Phase 0 – Technical Foundation and Requirements Validation
+# Phase 0 — Technical Foundation and Requirements Validation
 
 **Project:** CMS-Modular Platform  
-**Status:** Completed – Initial Assessment  
-**Phase:** 0 – Technical Foundation and Requirements Validation
+**Status:** Completed — Initial Assessment  
+**Phase:** 0 — Technical Foundation and Requirements Validation
 
 ## 1. Purpose
 
-The purpose of this assessment is to validate the technical foundations, architectural direction, and initial requirements of CMS-Modular Platform.
+The purpose of this assessment is to validate the technical foundations, architectural direction, and initial requirements of the CMS-Modular Platform.
 
 The assessment focuses on the proposed architecture, frontend and backend technology choices, database structure, authentication and authorization, multi-tenancy, CMS functionality, module architecture, reusable infrastructure, and technical risks.
 
 The objective is to establish a validated technical foundation before implementation begins.
 
-CMS-Modular Platform is an independent product with its own codebase, frontend, backend, database, infrastructure, and development lifecycle.
+CMS-Modular Platform is an independent product with its own codebase, frontend, backend, database, infrastructure, and development lifecycle. It must be developed and operated independently of MatchIT and other external applications.
+
+The findings of this assessment must guide all subsequent implementation decisions.
 
 ## 2. Technical Foundation
 
@@ -45,7 +47,7 @@ The initial technology direction includes:
 
 These technologies provide a foundation for a modular application with typed APIs, structured data access, authentication, validation, and automated testing.
 
-Exact versions and dependency configurations should be established during Phase 1.
+Exact versions and dependency configurations should be established during Phase 1 — Development Foundation.
 
 ## 3. Frontend Architecture Assessment
 
@@ -130,6 +132,8 @@ The backend will establish standardized API infrastructure, including:
 
 These capabilities will provide a consistent foundation for platform and module APIs.
 
+The initial infrastructure should be established during Phase 1. Complete authentication, authorization, and business-specific API functionality will be implemented in their respective development phases.
+
 ## 5. Authentication and Authorization
 
 The platform requires a centralized authentication and authorization model.
@@ -151,6 +155,8 @@ The active organization context must be validated for organization-scoped operat
 Authorization must be enforced centrally on the backend, including resource-level and organization-level access checks.
 
 Module-specific permissions must integrate with the platform authorization infrastructure without moving business-specific roles into Platform Core.
+
+The detailed implementation of this model belongs to Phase 2 — Platform Core.
 
 ## 6. Database and Domain Architecture
 
@@ -193,6 +199,8 @@ The database architecture must distinguish between:
 Business modules may define their own domain entities and relationships within clearly established ownership boundaries.
 
 These concepts must not be merged into generic platform entities without an explicit architectural requirement.
+
+The conceptual domain model will guide implementation planning. Actual database models and organization relationships must be introduced in accordance with the validated design during the relevant implementation phases.
 
 ## 7. Platform Infrastructure
 
@@ -284,6 +292,8 @@ The Static CMS must support:
 
 Content ownership and publishing permissions must be enforced consistently.
 
+These capabilities will be implemented in the Static CMS development phase, using the shared platform infrastructure and authorization mechanisms.
+
 ## 9. Reusable Components and Infrastructure
 
 The following capabilities should be developed as shared platform infrastructure where appropriate:
@@ -292,9 +302,9 @@ The following capabilities should be developed as shared platform infrastructure
 |---|---|
 | NestJS modular architecture | Establish as backend foundation |
 | Prisma and PostgreSQL | Establish as database foundation |
-| API infrastructure | Implement as shared infrastructure |
+| API infrastructure | Establish as shared infrastructure |
 | DTO validation | Implement centrally |
-| JWT and Argon2 primitives | Use for authentication |
+| JWT and Argon2 primitives | Evaluate and use for authentication |
 | Authentication context | Implement centrally |
 | Frontend API client | Implement as shared infrastructure |
 | Shared UI components | Establish reusable component library |
@@ -304,6 +314,8 @@ The following capabilities should be developed as shared platform infrastructure
 | Background processing | Introduce when required |
 
 Shared components must have clear ownership and documented responsibilities.
+
+Infrastructure preparation must be distinguished from implementing complete business functionality. Each capability should be implemented in the phase where its requirements and dependencies are sufficiently defined.
 
 ## 10. Technical Risks
 
@@ -399,14 +411,17 @@ The recommended implementation sequence is:
 
 1. Establish the independent platform codebase and development foundation.
 2. Implement Platform Core and its organization-aware data model.
-3. Establish authentication and authorization.
-4. Implement shared infrastructure and module boundaries.
+3. Implement centralized authentication and authorization.
+4. Establish shared infrastructure and module boundaries.
 5. Develop Static CMS.
 6. Develop Dynamic CMS.
 7. Establish the module management system.
-8. Expand the Website and Portal Builder.
-9. Expand the Application Builder.
+8. Develop the Website and Portal Builder.
+9. Develop the Application Builder.
 10. Validate and extend the platform through practical module implementations.
+11. Integrate MatchIT as a platform module after the standalone platform has been completed, tested, and validated.
+
+The platform must remain fully operational as an independent product before MatchIT integration begins.
 
 Implementation should proceed incrementally, with each phase producing testable and documented results.
 
@@ -424,8 +439,11 @@ The following decisions require further design or validation:
 - Background job infrastructure.
 - Application Builder scope and extension model.
 - Module activation and dependency management.
+- MatchIT integration boundaries and compatibility requirements.
 
 These decisions should not be prematurely locked without sufficient requirements and technical validation.
+
+MatchIT integration decisions must not introduce a dependency on MatchIT into the standalone platform architecture.
 
 ## 14. Assessment Conclusion
 
@@ -442,9 +460,10 @@ The most important architectural priorities are:
 5. Build shared infrastructure with explicit ownership.
 6. Develop Static CMS and Dynamic CMS as distinct platform capabilities.
 7. Introduce a controlled and extensible module system.
+8. Complete and validate the standalone platform before integrating MatchIT.
 
 A modular, incremental implementation is recommended.
 
-**Phase 0 – Technical Foundation and Requirements Validation is complete at the initial assessment level.**
+**Phase 0 — Technical Foundation and Requirements Validation is complete at the initial assessment level.**
 
-The next phase is to establish the development foundation and prepare the first implementation milestones.
+The next phase is **Phase 1 — Development Foundation**, which establishes the frontend and backend project foundations, development tooling, shared infrastructure preparation, and baseline testing processes.

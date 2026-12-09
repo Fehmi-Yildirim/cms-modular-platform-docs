@@ -1,12 +1,12 @@
-# Phase 1 — Platform Foundation
+# Phase 1 — Development Foundation
 
 ## 1. Objective
 
-The objective of Phase 1 is to establish the technical foundations required for independent development of the CMS-Modular Platform.
+The objective of Phase 1 is to establish the technical foundations required for the independent development of the CMS-Modular Platform.
 
 This phase focuses on preparing the repository structure, frontend and backend foundations, shared infrastructure, development tooling, and baseline testing processes.
 
-The platform must be established as an independent product with its own codebase, architecture, and development lifecycle.
+The platform must be established as an independent product with its own codebase, architecture, infrastructure, and development lifecycle.
 
 The findings from [Phase 0 — Technical Assessment](https://github.com/Fehmi-Yildirim/cms-modular-platform-docs/blob/main/tickets/phase-0-audit.md) must guide all implementation decisions.
 
@@ -25,6 +25,8 @@ This phase covers:
 
 This phase does not include implementing the complete Platform Core, Static CMS, Dynamic CMS, or Module System.
 
+It also does not include implementing the complete authentication and authorization system, organization management, or tenant-aware business functionality. These belong to Phase 2 and must follow the validated Platform Core design.
+
 ## 3. Development Principles
 
 The following principles must be followed:
@@ -33,11 +35,13 @@ The following principles must be followed:
 - Establish clear boundaries between platform components.
 - Avoid unnecessary rewrites and premature abstractions.
 - Prefer small, reviewable implementation steps.
-- Keep infrastructure independent of individual business modules.
+- Keep shared infrastructure independent of individual business modules.
 - Maintain working build and test processes.
 - Document changes and architectural decisions.
 - Avoid introducing unnecessary dependencies.
 - Prioritize maintainability, security, and scalability.
+- Keep frontend and backend responsibilities clearly separated.
+- Ensure that future modules integrate through explicit interfaces and established platform mechanisms.
 
 ## 4. Repository Preparation
 
@@ -60,6 +64,7 @@ The following principles must be followed:
 - [ ] Define dependency management conventions.
 - [ ] Establish environment-specific configuration.
 - [ ] Ensure the repositories can be developed and maintained independently.
+- [ ] Document the responsibilities and boundaries of each repository.
 
 ## 5. Frontend Foundation
 
@@ -76,13 +81,13 @@ The following principles must be followed:
 
 ### 5.2 Shared Frontend Infrastructure
 
-Prepare reusable infrastructure for:
+Prepare the initial reusable infrastructure and conventions for:
 
 - [ ] API communication.
-- [ ] Authentication state.
-- [ ] User context.
-- [ ] Organization context.
-- [ ] Protected routes.
+- [ ] Authentication state handling conventions.
+- [ ] User context handling conventions.
+- [ ] Organization context handling conventions.
+- [ ] Protected route conventions.
 - [ ] Shared layouts.
 - [ ] Reusable UI components.
 - [ ] Form handling and validation.
@@ -90,6 +95,8 @@ Prepare reusable infrastructure for:
 - [ ] Logging and error reporting.
 
 These foundations should support future platform features without depending on individual business module implementations.
+
+Authentication, user, and organization context handling in this phase should be limited to defining the required interfaces and integration approach. Complete functionality will be implemented in the appropriate subsequent phase.
 
 ### 5.3 Component Structure
 
@@ -111,6 +118,8 @@ These foundations should support future platform features without depending on i
 
 The preferred direction is to use a structured content representation such as TipTap JSON where appropriate. The final implementation must be validated against platform content management and rendering requirements.
 
+The objective in this phase is to establish the technical direction and integration requirements, not to implement the complete content editing functionality.
+
 ## 6. Backend Foundation
 
 ### 6.1 Project Setup
@@ -128,17 +137,19 @@ The preferred direction is to use a structured content representation such as Ti
 
 ### 6.2 Shared Backend Infrastructure
 
-Prepare reusable infrastructure for:
+Prepare reusable infrastructure and conventions for:
 
 - [ ] Database access.
-- [ ] Authentication.
-- [ ] Authorization.
+- [ ] Authentication integration.
+- [ ] Authorization integration.
 - [ ] Request validation.
 - [ ] Error handling.
 - [ ] Logging.
 - [ ] File and media storage integration.
 - [ ] API documentation.
 - [ ] Testing utilities.
+
+Phase 1 should establish the technical foundations and integration boundaries for these capabilities. Complete authentication, authorization, file management, and business functionality must be implemented in their respective development phases.
 
 ### 6.3 Module Boundaries
 
@@ -152,13 +163,15 @@ Prepare reusable infrastructure for:
 
 No business module should bypass platform security or access another module's internal implementation without an explicit interface.
 
+The architecture should support a modular monolith, with clearly defined module responsibilities and controlled dependencies.
+
 ## 7. Database Preparation
 
 ### 7.1 Database Assessment
 
 - [ ] Confirm the target PostgreSQL database configuration.
 - [ ] Review the initial Prisma schema.
-- [ ] Identify the core platform entities.
+- [ ] Identify the core platform entities at a conceptual level.
 - [ ] Identify relationships between platform entities.
 - [ ] Identify models requiring organization ownership.
 - [ ] Establish database migration conventions.
@@ -174,22 +187,27 @@ No business module should bypass platform security or access another module's in
 - [ ] Document data ownership boundaries.
 - [ ] Avoid introducing unvalidated schema changes.
 
-The introduction of organization and tenant relationships will be implemented as part of Phase 2, based on the validated Platform Core design.
+The introduction of organization and tenant relationships, including their database implementation, will be part of Phase 2 and must follow the validated Platform Core design.
+
+Phase 1 may establish the database infrastructure and migration workflow, but should not introduce speculative business or platform domain models.
 
 ## 8. Authentication and Authorization Preparation
 
 - [ ] Define the initial authentication requirements.
-- [ ] Establish the authentication architecture.
-- [ ] Define the relationship between users and organizations.
+- [ ] Establish the intended authentication architecture.
+- [ ] Define the conceptual relationship between users and organizations.
 - [ ] Establish the distinction between authentication and authorization.
 - [ ] Define the initial platform authorization requirements.
 - [ ] Identify required frontend functionality.
 - [ ] Identify required backend functionality.
 - [ ] Document security requirements and risks.
+- [ ] Define the expected integration boundaries for future modules.
 
 The platform authorization model must be generic and independent of individual business modules.
 
 Business modules may introduce their own permissions and role definitions, but these must integrate with the platform authorization mechanisms rather than bypass them.
+
+Phase 1 is limited to requirements, architecture, and technical preparation. Complete authentication and authorization functionality belongs to Phase 2.
 
 ## 9. Development Standards
 
@@ -211,6 +229,8 @@ Business modules may introduce their own permissions and role definitions, but t
 - [ ] Define API testing conventions.
 - [ ] Establish baseline build verification.
 - [ ] Ensure shared components have appropriate tests.
+- [ ] Ensure existing baseline tests pass.
+- [ ] Document how tests should be executed in each repository.
 
 ### 9.3 Development Workflow
 
@@ -242,6 +262,8 @@ Use the following statuses:
 - **COMPLETED** — implementation has been completed and verified.
 - **REJECTED** — the proposed implementation was evaluated and should not be performed.
 
+Frontend and backend tasks should be tracked independently where their implementation or completion criteria differ.
+
 ## 11. Deliverables
 
 The expected deliverables are:
@@ -258,42 +280,49 @@ The expected deliverables are:
 - Development and testing conventions.
 - Local development setup documentation.
 - Development tracking documentation.
+- Documented architectural and technical decisions.
 
 ## 12. Phase Completion Criteria
 
 Phase 1 is considered complete when:
 
 - [ ] Target project structures are established.
-- [ ] Frontend and backend development environments work.
-- [ ] Shared infrastructure has been identified and prepared.
-- [ ] Initial reusable components and services have been established.
+- [ ] Frontend and backend development environments work independently.
+- [ ] Shared infrastructure has been identified and the required foundations have been prepared.
+- [ ] Initial reusable components and services have been established where required.
 - [ ] Platform module boundaries are clearly defined.
 - [ ] Database requirements and migration conventions are documented.
 - [ ] Authentication and authorization requirements are documented.
-- [ ] Build and test processes are operational.
+- [ ] Build and test processes are operational for both repositories.
 - [ ] Development setup instructions are available.
 - [ ] Architectural and implementation decisions are documented.
-- [ ] The platform can be developed independently.
+- [ ] Frontend and backend responsibilities are clearly defined.
+- [ ] The platform can be developed independently without depending on MatchIT or another external application.
+
+Completion of this phase does not require the implementation of the complete Platform Core, CMS functionality, authentication system, authorization system, or Module System.
 
 ## 13. Constraints and Risks
 
 | Risk | Mitigation |
 |---|---|
-| Implementing too much functionality too early | Limit Phase 1 to the technical foundations required for subsequent development |
-| Unclear platform module boundaries | Define and review module responsibilities |
-| Duplicate infrastructure | Inventory existing platform implementations before creating new ones |
-| Premature architectural abstractions | Implement only what current platform requirements justify |
-| Inconsistent frontend and backend conventions | Establish shared development standards |
-| Database design incompatibility | Validate database requirements before schema changes |
-| Security inconsistencies | Establish centralized authentication and authorization conventions |
-| Unnecessary dependencies | Keep the platform architecture modular and independently maintainable |
+| Implementing too much functionality too early | Limit Phase 1 to the technical foundations required for subsequent development. |
+| Unclear platform module boundaries | Define and review module responsibilities before implementing dependent functionality. |
+| Duplicate infrastructure | Inventory existing platform implementations before creating new ones. |
+| Premature architectural abstractions | Implement only what current platform requirements justify. |
+| Inconsistent frontend and backend conventions | Establish clear development standards for both repositories. |
+| Database design incompatibility | Validate database requirements before introducing schema changes. |
+| Security inconsistencies | Establish centralized authentication and authorization requirements and integration conventions. |
+| Unnecessary dependencies | Keep the platform architecture modular and independently maintainable. |
+| Unclear phase boundaries | Keep foundation preparation separate from the implementation of complete platform functionality. |
 
 ## 14. Expected Outcome
 
-At the end of Phase 1, the project should have a stable technical foundation for developing the CMS-Modular Platform.
+At the end of Phase 1, the project should have a stable technical foundation for developing the CMS-Modular Platform as an independent product.
 
 The frontend and backend should be operational, the project structure should be established, and the shared infrastructure and module boundaries should be clearly defined.
 
-The platform must be ready for the implementation of its core functionality as an independent product.
+The database foundation, development standards, testing processes, and technical documentation should be ready to support the next implementation phase.
+
+The platform must be ready for the implementation of its core functionality without relying on MatchIT or any other external application.
 
 The next development phase is **Phase 2 — Platform Core**.
