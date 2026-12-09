@@ -16,8 +16,8 @@ The objective is to establish a controlled migration strategy rather than initia
 
 The following repositories were reviewed:
 
-- `matchit-frontend`
-- `matchit-backend`
+- [matchit-frontend](https://github.com/Fehmi-Yildirim/matchit-frontend)
+- [matchit-backend](https://github.com/Fehmi-Yildirim/matchit-backend)
 
 The existing repositories will be preserved. Migration and integration should take place incrementally.
 
