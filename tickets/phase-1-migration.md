@@ -8,7 +8,7 @@ This phase focuses on establishing reusable foundations, defining clear boundari
 
 Migration must be incremental and controlled. The existing MatchIT applications must remain operational while the new platform foundations are being established.
 
-The findings from Phase 0 — Technical Audit must guide all migration decisions.
+[The findings from Phase 0 — Technical Audit must guide all migration decisions](https://github.com/Fehmi-Yildirim/cms-modular-platform-docs/blob/main/tickets/phase-0-audit.md).
 
 ## 2. Scope
 
